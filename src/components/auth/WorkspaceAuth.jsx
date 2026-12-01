@@ -1,9 +1,12 @@
 import { useState } from "react";
-import { ArrowLeft, Building2, Lock, Radar, ShieldCheck, User, Eye, EyeOff, ArrowRight } from "lucide-react";
+import { ArrowLeft, Building2, Lock, ShieldCheck, User, Eye, EyeOff, ArrowRight } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { loginWithMfa, continueMfa } from "@/lib/authMfa";
 import { safeReturnTo } from "@/lib/authReturnTo";
 import { cn } from "@/lib/utils";
+
+const LOGO = "https://base44.app/api/apps/6b0e5fbf28924157bd6f576e/files/mp/public/6b0e5fbf28924157bd6f576e/3b222fe26c25712e692b3d72fec3ba02_octopuslogomark.png";
+const BRAND_BLUE = "#5AA6DD";
 
 const FEATURES = [
   "ZERO-TRUST MULTI-TENANT ARCHITECTURE",
@@ -17,11 +20,9 @@ function BrandPanel() {
     <div className="hidden w-[42%] max-w-[560px] shrink-0 flex-col justify-between border-r border-border bg-white px-10 py-12 lg:flex">
       <div>
         <div className="flex items-center gap-2.5">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-violet text-white">
-            <Radar className="h-[18px] w-[18px]" strokeWidth={2.4} />
-          </span>
-          <span className="font-display text-[17px] font-extrabold tracking-tight text-brand-ink">
-            octopus<span className="text-brand-violet"> reach</span>
+          <img src={LOGO} alt="Octopus Reach" className="h-9 w-9 rounded-xl object-cover" />
+          <span className="font-display text-[17px] font-extrabold tracking-tight" style={{ color: BRAND_BLUE }}>
+            octopus reach
           </span>
           <span className="ml-1 h-2 w-2 rounded-full bg-brand-violet" />
         </div>
