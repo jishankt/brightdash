@@ -7,6 +7,8 @@ import { cn } from "@/lib/utils";
 
 const LOGO = "https://base44.app/api/apps/6b0e5fbf28924157bd6f576e/files/mp/public/6b0e5fbf28924157bd6f576e/3b222fe26c25712e692b3d72fec3ba02_octopuslogomark.png";
 const BRAND_BLUE = "#5AA6DD";
+const GREEN = "#00c853";
+const BADGE_GREEN = "#69f0ae";
 
 const FEATURES = [
   "ZERO-TRUST MULTI-TENANT ARCHITECTURE",
@@ -17,19 +19,19 @@ const FEATURES = [
 
 function BrandPanel() {
   return (
-    <div className="hidden w-[42%] max-w-[560px] shrink-0 flex-col justify-between px-10 py-12 lg:flex" style={{ background: "#15171A" }}>
+    <div className="hidden w-[42%] max-w-[560px] shrink-0 flex-col justify-between px-10 py-12 lg:flex" style={{ background: "#121212" }}>
       <div>
         <div className="flex items-center gap-2.5">
           <img src={LOGO} alt="Octopus Reach" className="h-9 w-9 rounded-xl object-cover" />
-          <span className="font-display text-[17px] font-extrabold tracking-tight" style={{ color: BRAND_BLUE }}>
+          <span className="font-display text-[17px] font-extrabold tracking-tight text-white">
             octopus reach
           </span>
-          <span className="ml-1 h-2 w-2 rounded-full bg-brand-green" />
+          <span className="ml-1 h-2 w-2 rounded-full" style={{ background: GREEN }} />
         </div>
 
         <span
           className="mt-7 inline-block rounded-full border px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.14em]"
-          style={{ borderColor: "rgba(102,213,168,0.35)", background: "rgba(102,213,168,0.12)", color: "#66D5A8" }}
+          style={{ borderColor: "rgba(105,240,174,0.4)", background: "rgba(105,240,174,0.1)", color: BADGE_GREEN }}
         >
           Enterprise social media workspace
         </span>
@@ -37,9 +39,9 @@ function BrandPanel() {
         <h1 className="mt-6 font-display text-[34px] font-extrabold leading-[1.05] tracking-tight text-white">
           Secure brand rhythm.
           <br />
-          <span style={{ color: "#2ECC71" }}>Total private control.</span>
+          <span style={{ color: GREEN }}>Total private control.</span>
         </h1>
-        <p className="mt-4 max-w-md text-[14px] leading-relaxed" style={{ color: "#A0A0A0" }}>
+        <p className="mt-4 max-w-md text-[14px] leading-relaxed" style={{ color: "#b0bec5" }}>
           Isolated company workspaces, direct REST API syndication, automated AI scheduling, and real-time cross-channel analytics.
         </p>
 
@@ -47,7 +49,7 @@ function BrandPanel() {
           <ul className="space-y-3">
             {FEATURES.map((f, i) => (
               <li key={f} className="flex items-start gap-2.5 text-[13px]">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand-green" />
+                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" style={{ color: GREEN }} />
                 <span className={cn(i === 0 ? "font-bold uppercase tracking-wide text-brand-ink" : "font-medium text-brand-ink/70")}>{f}</span>
               </li>
             ))}
@@ -55,7 +57,7 @@ function BrandPanel() {
         </div>
       </div>
 
-      <p className="text-[11.5px]" style={{ color: "#8A8F98" }}>Kyle Solutions Private Limited · Self-hosted & Verified</p>
+      <p className="text-[11.5px]" style={{ color: "#9e9e9e" }}>Kyle Solutions Private Limited · Self-hosted & Verified</p>
     </div>
   );
 }
@@ -66,7 +68,7 @@ function Input({ icon: Icon, ...props }) {
       <Icon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
       <input
         {...props}
-        className="h-12 w-full rounded-xl border border-border bg-white pl-10 pr-3 text-[14px] text-brand-ink shadow-[0_1px_2px_rgba(16,24,40,0.04)] outline-none transition-shadow placeholder:text-muted-foreground/80 focus:border-brand-violet/50 focus:ring-4 focus:ring-brand-violet/10"
+        className="h-12 w-full rounded-xl border border-border bg-white pl-10 pr-3 text-[14px] text-brand-ink shadow-[0_1px_2px_rgba(16,24,40,0.04)] outline-none transition-shadow placeholder:text-muted-foreground/80 focus:border-[#00c853]/50 focus:ring-4 focus:ring-[#00c853]/10"
       />
     </div>
   );
@@ -157,13 +159,13 @@ export default function WorkspaceAuth() {
   }
 
   return (
-    <div className="flex min-h-screen" style={{ background: "#F8F9FA" }}>
+    <div className="flex min-h-screen" style={{ background: "#fafafa" }}>
       <BrandPanel />
 
       <div className="flex flex-1 flex-col px-6 py-10 sm:px-12 lg:px-16">
         <a
           href={returnTo}
-          className="inline-flex w-fit items-center gap-1.5 text-[13px] font-semibold text-brand-violet hover:underline"
+          className="inline-flex w-fit items-center gap-1.5 text-[13px] font-semibold hover:underline" style={{ color: GREEN }}
         >
           <ArrowLeft className="h-4 w-4" /> Back to Kyle Solutions
         </a>
@@ -209,7 +211,7 @@ export default function WorkspaceAuth() {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       required
-                      className="h-12 w-full rounded-xl border border-border bg-white pl-10 pr-16 text-[14px] text-brand-ink shadow-[0_1px_2px_rgba(16,24,40,0.04)] outline-none transition-shadow placeholder:text-muted-foreground/80 focus:border-brand-violet/50 focus:ring-4 focus:ring-brand-violet/10"
+                      className="h-12 w-full rounded-xl border border-border bg-white pl-10 pr-16 text-[14px] text-brand-ink shadow-[0_1px_2px_rgba(16,24,40,0.04)] outline-none transition-shadow placeholder:text-muted-foreground/80 focus:border-[#00c853]/50 focus:ring-4 focus:ring-[#00c853]/10"
                     />
                     <button type="button" onClick={() => setShowPw((s) => !s)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[11.5px] font-semibold text-muted-foreground hover:text-brand-violet">
                       {showPw ? "Hide" : "Show"}
@@ -217,14 +219,15 @@ export default function WorkspaceAuth() {
                   </div>
                 </div>
                 <label className="flex items-center gap-2 text-[12.5px] font-medium text-brand-ink/70">
-                  <input type="checkbox" checked={keep} onChange={(e) => setKeep(e.target.checked)} className="h-4 w-4 rounded border-border accent-brand-violet" />
+                  <input type="checkbox" checked={keep} onChange={(e) => setKeep(e.target.checked)} className="h-4 w-4 rounded border-border" style={{ accentColor: GREEN }} />
                   Keep me signed in
                 </label>
                 {error ? <p className="text-[12.5px] font-medium text-destructive">{error}</p> : null}
                 <button
                   type="submit"
                   disabled={busy}
-                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand-violet text-[14px] font-bold text-white transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl text-[14px] font-bold text-white transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+                  style={{ background: GREEN }}
                 >
                   {busy ? "Signing in..." : "Sign in to dashboard"} <ArrowRight className="h-4 w-4" />
                 </button>
@@ -255,7 +258,7 @@ export default function WorkspaceAuth() {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       required
-                      className="h-12 w-full rounded-xl border border-border bg-white pl-10 pr-16 text-[14px] text-brand-ink shadow-[0_1px_2px_rgba(16,24,40,0.04)] outline-none transition-shadow placeholder:text-muted-foreground/80 focus:border-brand-violet/50 focus:ring-4 focus:ring-brand-violet/10"
+                      className="h-12 w-full rounded-xl border border-border bg-white pl-10 pr-16 text-[14px] text-brand-ink shadow-[0_1px_2px_rgba(16,24,40,0.04)] outline-none transition-shadow placeholder:text-muted-foreground/80 focus:border-[#00c853]/50 focus:ring-4 focus:ring-[#00c853]/10"
                     />
                     <button type="button" onClick={() => setShowPw((s) => !s)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[11.5px] font-semibold text-muted-foreground hover:text-brand-violet">
                       {showPw ? "Hide" : "Show"}
@@ -270,7 +273,8 @@ export default function WorkspaceAuth() {
                 <button
                   type="submit"
                   disabled={busy}
-                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand-violet text-[14px] font-bold text-white transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl text-[14px] font-bold text-white transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+                  style={{ background: GREEN }}
                 >
                   {busy ? "Creating workspace..." : "Create workspace"} <ArrowRight className="h-4 w-4" />
                 </button>
@@ -291,26 +295,27 @@ export default function WorkspaceAuth() {
                   inputMode="numeric"
                   autoFocus
                   placeholder="------"
-                  className="h-14 w-full rounded-xl border border-border bg-white text-center text-[22px] font-bold tracking-[0.5em] text-brand-ink shadow-[0_1px_2px_rgba(16,24,40,0.04)] outline-none focus:border-brand-violet/50 focus:ring-4 focus:ring-brand-violet/10"
+                  className="h-14 w-full rounded-xl border border-border bg-white text-center text-[22px] font-bold tracking-[0.5em] text-brand-ink shadow-[0_1px_2px_rgba(16,24,40,0.04)] outline-none focus:border-[#00c853]/50 focus:ring-4 focus:ring-[#00c853]/10"
                 />
                 {error ? <p className="text-[12.5px] font-medium text-destructive">{error}</p> : null}
                 <button
                   type="submit"
                   disabled={busy || otp.length < 6}
-                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand-violet text-[14px] font-bold text-white transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl text-[14px] font-bold text-white transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+                  style={{ background: GREEN }}
                 >
                   {busy ? "Verifying..." : "Verify & continue"} <ArrowRight className="h-4 w-4" />
                 </button>
                 <p className="text-center text-[12.5px] text-muted-foreground">
                   Didn't receive the code?{" "}
-                  <button type="button" onClick={resend} className="font-semibold text-brand-violet hover:underline">Resend</button>
+                  <button type="button" onClick={resend} className="font-semibold hover:underline" style={{ color: GREEN }}>Resend</button>
                 </p>
               </form>
             </>
           )}
         </div>
 
-        <p className="text-center text-[11px] text-muted-foreground">Protected by Kyle Solutions Security · REST API v2026.01</p>
+        <p className="text-center text-[11px]" style={{ color: "#9e9e9e" }}>Protected by Kyle Solutions Security · REST API v2026.01</p>
       </div>
     </div>
   );
