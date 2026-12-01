@@ -23,10 +23,10 @@ const NAV = [
     items: [
       { label: "Overview", icon: LayoutDashboard, to: "/" },
       { label: "Studio composer", icon: PenLine, to: "/composer" },
-      { label: "Post management", icon: Layers, badge: "394" },
-      { label: "Scheduler & queue", icon: CalendarClock },
-      { label: "AI autopilot", icon: Sparkles },
-      { label: "Flow automations", icon: Workflow },
+      { label: "Post management", icon: Layers, badge: "394", to: "/posts" },
+      { label: "Scheduler & queue", icon: CalendarClock, to: "/scheduler" },
+      { label: "AI autopilot", icon: Sparkles, to: "/autopilot" },
+      { label: "Flow automations", icon: Workflow, to: "/flows" },
     ],
   },
   {
