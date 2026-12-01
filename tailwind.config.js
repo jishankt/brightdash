@@ -13,6 +13,17 @@ export default {
   			sm: 'calc(var(--radius) - 4px)'
   		},
   		colors: {
+  			brand: {
+  				ink: '#1E1712',
+  				cream: '#FBF7F1',
+  				tangerine: '#FF6B35',
+  				mango: '#FFB07C',
+  				lemon: '#FFE066',
+  				mint: '#DFF5EC',
+  				lagoon: '#12A594',
+  				blush: '#FFD9E2',
+  				lilac: '#E9E2FF'
+  			},
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {

@@ -1,27 +1,61 @@
+import { useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import AppShell from "@/components/dashboard/AppShell";
+import HeroBanner from "@/components/dashboard/HeroBanner";
+import SummaryGrid from "@/components/dashboard/SummaryGrid";
+import ChannelGrid from "@/components/dashboard/ChannelGrid";
+import ReachCard from "@/components/dashboard/ReachCard";
+import DistributionCard from "@/components/dashboard/DistributionCard";
+import QueueCard from "@/components/dashboard/QueueCard";
+import AiCard from "@/components/dashboard/AiCard";
+import { channels, distribution } from "@/lib/dashboardData";
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [{ title: "Base44 App" }] }),
-  component: HomePage,
+  head: () => ({
+    meta: [
+      { title: "Overview · octopus reach" },
+      { name: "description", content: "Your workspace at a glance: channels, reach and what's next in your queue." },
+    ],
+  }),
+  component: OverviewPage,
 });
 
-function HomePage() {
+function OverviewPage() {
+  const [query, setQuery] = useState("");
+  const needle = query.trim().toLowerCase();
+
+  const visibleChannels = useMemo(
+    () =>
+      channels.filter(
+        (c) => !needle || c.name.toLowerCase().includes(needle) || c.handle.toLowerCase().includes(needle)
+      ),
+    [needle]
+  );
+
+  const visibleDistribution = useMemo(
+    () => distribution.filter((d) => !needle || d.name.toLowerCase().includes(needle)),
+    [needle]
+  );
+
   return (
-    <main className="flex min-h-screen items-center justify-center bg-background px-6">
-      <div className="flex max-w-sm flex-col items-center text-center">
-        <div aria-hidden="true" className="mb-8 w-40 space-y-2.5 rounded-xl border bg-card p-4 shadow-sm">
-          <div className="h-2 w-12 rounded-full bg-foreground/80" />
-          <div className="h-2 w-full rounded-full bg-muted" />
-          <div className="h-2 w-3/4 rounded-full bg-muted" />
-          <div className="grid grid-cols-3 gap-2 pt-1.5">
-            <div className="h-8 rounded-md bg-muted" />
-            <div className="h-8 rounded-md bg-muted" />
-            <div className="h-8 rounded-md bg-muted" />
+    <AppShell search={query} onSearch={setQuery}>
+      <div className="space-y-4 sm:space-y-5">
+        <HeroBanner />
+        <SummaryGrid />
+        <ChannelGrid channels={visibleChannels} query={query} />
+        <div className="grid gap-4 sm:gap-5 lg:grid-cols-3">
+          <div className="lg:col-span-2">
+            <ReachCard />
           </div>
+          <DistributionCard items={visibleDistribution} />
         </div>
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground">Your app will appear here</h1>
-        <p className="mt-2 text-balance text-sm text-muted-foreground">Describe what you want to build, and this page becomes it.</p>
+        <div className="grid gap-4 sm:gap-5 lg:grid-cols-3">
+          <div className="lg:col-span-2">
+            <QueueCard />
+          </div>
+          <AiCard />
+        </div>
       </div>
-    </main>
+    </AppShell>
   );
 }
