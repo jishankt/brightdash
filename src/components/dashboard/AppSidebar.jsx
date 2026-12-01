@@ -91,9 +91,9 @@ export default function AppSidebar({ open, onClose }) {
           ) : (
             <span className="grid h-9 w-9 shrink-0 overflow-hidden rounded-xl">
               <img
-                src="https://base44.app/api/apps/6b0e5fbf28924157bd6f576e/files/mp/public/6b0e5fbf28924157bd6f576e/39076e4f8c0e1b8887ab14a2c2b3b9e2_OctopusLogo.png"
+                src="https://media.base44.com/images/public/6b0e5fbf28924157bd6f576e/d70727a45800510e8445a0a0355a2773_generated_image.png"
                 alt="Octopus Suites"
-                className="h-full w-full object-cover object-left"
+                className="h-full w-full object-cover"
               />
             </span>
           )}
