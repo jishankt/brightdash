@@ -14,6 +14,10 @@ import {
   Save,
   Calendar,
   Rocket,
+  Paperclip,
+  Mic,
+  ArrowRight,
+  Wand2,
 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
@@ -72,14 +76,19 @@ export default function AiAutopilot() {
   return (
     <div className="space-y-12">
       {/* Chat-style welcome */}
-      <div className="mx-auto flex w-full max-w-3xl flex-col items-center justify-center px-1 pt-6">
+      <div className="relative mx-auto flex w-full max-w-3xl flex-col items-center justify-center px-1 pt-8">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-10 left-1/2 -z-10 h-64 w-[36rem] -translate-x-1/2 rounded-full opacity-70 blur-3xl"
+          style={{ background: "radial-gradient(closest-side, rgba(16,185,129,0.22), rgba(16,185,129,0))" }}
+        />
         <div className="rise text-center">
-          <p className="font-body text-[13px] font-semibold uppercase tracking-[0.18em] text-brand-violet">
-            Autopilot
-          </p>
-          <h1 className="mt-3 font-display text-[34px] font-extrabold leading-[1.05] tracking-tight text-brand-ink sm:text-[44px]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-violet/25 bg-brand-mint/60 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-brand-green">
+            <Wand2 className="h-3.5 w-3.5" /> AI autopilot
+          </span>
+          <h1 className="mt-4 font-display text-[36px] font-extrabold leading-[1.04] tracking-tight text-brand-ink sm:text-[48px]">
             Welcome to{" "}
-            <span className="inline-flex items-center rounded-2xl bg-brand-violet px-3 py-0.5 text-white">
+            <span className="bg-gradient-to-r from-brand-violet to-brand-lagoon bg-clip-text text-transparent">
               Autopilot
             </span>
           </h1>
@@ -89,7 +98,14 @@ export default function AiAutopilot() {
         </div>
 
         <div className="mt-8 w-full">
-          <div className="surface flex items-end gap-2 p-2.5">
+          <div className="surface group flex items-end gap-2 p-2.5 shadow-[0_24px_60px_-32px_rgba(16,185,129,0.45)] transition-shadow focus-within:border-brand-violet/50 focus-within:shadow-[0_28px_70px_-30px_rgba(16,185,129,0.6)]">
+            <button
+              onClick={() => toast("Attachments are next up.")}
+              className="mb-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-xl text-muted-foreground transition-colors hover:bg-muted/60 hover:text-brand-ink"
+              aria-label="Attach"
+            >
+              <Paperclip className="h-[18px] w-[18px]" strokeWidth={2.1} />
+            </button>
             <textarea
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
@@ -101,20 +117,28 @@ export default function AiAutopilot() {
               }}
               rows={1}
               placeholder="Example: Draft a week of LinkedIn posts about engineering culture"
-              className="max-h-40 min-h-[44px] flex-1 resize-none bg-transparent px-3 py-2.5 text-[14.5px] text-foreground outline-none placeholder:text-muted-foreground/70"
+              className="max-h-40 min-h-[44px] flex-1 resize-none bg-transparent px-2 py-2.5 text-[14.5px] text-foreground outline-none placeholder:text-muted-foreground/70"
             />
             <button
+              onClick={() => toast("Voice input is next up.")}
+              className="mb-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-xl text-muted-foreground transition-colors hover:bg-muted/60 hover:text-brand-ink"
+              aria-label="Voice input"
+            >
+              <Mic className="h-[18px] w-[18px]" strokeWidth={2.1} />
+            </button>
+            <button
               onClick={() => send()}
-              className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-violet text-white shadow-[0_12px_24px_-14px_rgba(16,185,129,0.9)] transition-transform hover:-translate-y-0.5 disabled:opacity-40 disabled:hover:translate-y-0"
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-violet to-brand-lagoon text-white shadow-[0_14px_28px_-12px_rgba(16,185,129,0.95)] transition-transform hover:-translate-y-0.5 disabled:opacity-40 disabled:hover:translate-y-0"
               disabled={!prompt.trim()}
               aria-label="Send prompt"
             >
               <ArrowUp className="h-5 w-5" strokeWidth={2.5} />
             </button>
           </div>
-          <p className="mt-2.5 px-1 text-center text-[11.5px] text-muted-foreground">
+          <div className="mt-2.5 flex items-center justify-center gap-1.5 px-1 text-[11.5px] text-muted-foreground">
+            <span className="h-1.5 w-1.5 rounded-full bg-brand-green" />
             Press Enter to send · Shift + Enter for a new line
-          </p>
+          </div>
         </div>
 
         <div className="mt-10 grid w-full gap-3 sm:grid-cols-3">
@@ -122,12 +146,19 @@ export default function AiAutopilot() {
             <button
               key={s.title}
               onClick={() => send(`Give me ideas about ${s.title.toLowerCase()}`)}
-              className="surface group flex flex-col items-start gap-2.5 p-4 text-left transition-colors hover:border-brand-violet/40 hover:bg-brand-mint/40"
+              className="surface group relative flex flex-col items-start gap-2.5 overflow-hidden p-4 text-left transition-all hover:-translate-y-0.5 hover:border-brand-violet/40 hover:shadow-[0_24px_50px_-34px_rgba(16,185,129,0.55)]"
             >
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-violetSoft text-brand-violet">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-brand-violet/10 opacity-0 blur-2xl transition-opacity group-hover:opacity-100"
+              />
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-brand-violetSoft to-brand-mint text-brand-violet">
                 <s.icon className="h-5 w-5" strokeWidth={2.1} />
               </span>
-              <span className="text-[13.5px] font-bold text-brand-ink">{s.title}</span>
+              <span className="flex w-full items-center justify-between">
+                <span className="text-[13.5px] font-bold text-brand-ink">{s.title}</span>
+                <ArrowRight className="h-4 w-4 text-brand-violet/0 transition-colors group-hover:text-brand-violet" />
+              </span>
               <span className="text-[12px] leading-relaxed text-muted-foreground">{s.body}</span>
             </button>
           ))}
@@ -141,7 +172,7 @@ export default function AiAutopilot() {
             </div>
             <button
               onClick={() => setPrompt("")}
-              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-3 py-1.5 text-[12px] font-semibold text-brand-ink/70 transition-colors hover:bg-muted/60"
+              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-3 py-1.5 text-[12px] font-semibold text-brand-ink/70 transition-colors hover:border-brand-violet/40 hover:bg-brand-mint/40 hover:text-brand-violet"
             >
               <Plus className="h-3.5 w-3.5" /> New prompt
             </button>
@@ -151,11 +182,13 @@ export default function AiAutopilot() {
               <button
                 key={r}
                 onClick={() => send(r)}
-                className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-muted/40"
+                className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-brand-mint/30"
               >
-                <MessageSquarePlus className="h-4 w-4 shrink-0 text-muted-foreground" />
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand-violetSoft text-brand-violet">
+                  <MessageSquarePlus className="h-4 w-4" />
+                </span>
                 <span className="truncate text-[13px] text-foreground">{r}</span>
-                <History className="ml-auto h-4 w-4 shrink-0 text-muted-foreground/60" />
+                <History className="ml-auto h-4 w-4 shrink-0 text-muted-foreground/50 transition-colors group-hover:text-brand-violet" />
               </button>
             ))}
           </div>
