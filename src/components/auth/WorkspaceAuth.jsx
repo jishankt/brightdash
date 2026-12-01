@@ -19,11 +19,17 @@ const FEATURES = [
 
 function BrandPanel() {
   return (
-    <div className="hidden w-[42%] max-w-[560px] shrink-0 flex-col justify-between px-10 py-12 lg:flex" style={{ background: "#121212" }}>
+    <div
+      className="hidden w-[42%] max-w-[560px] shrink-0 flex-col justify-between px-10 py-12 lg:flex"
+      style={{
+        background:
+          "radial-gradient(52% 40% at 12% -4%, rgba(0,200,83,0.14) 0%, rgba(0,200,83,0) 60%), radial-gradient(48% 38% at 96% 4%, rgba(90,166,221,0.16) 0%, rgba(90,166,221,0) 60%), #fafafa",
+      }}
+    >
       <div>
         <div className="flex items-center gap-2.5">
           <img src={LOGO} alt="Octopus Reach" className="h-9 w-9 rounded-xl object-cover" />
-          <span className="font-display text-[17px] font-extrabold tracking-tight text-white">
+          <span className="font-display text-[17px] font-extrabold tracking-tight text-[#1a1a1a]">
             octopus reach
           </span>
           <span className="ml-1 h-2 w-2 rounded-full" style={{ background: GREEN }} />
@@ -31,33 +37,33 @@ function BrandPanel() {
 
         <span
           className="mt-7 inline-block rounded-full border px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.14em]"
-          style={{ borderColor: "rgba(105,240,174,0.4)", background: "rgba(105,240,174,0.1)", color: BADGE_GREEN }}
+          style={{ borderColor: "rgba(0,200,83,0.3)", background: "rgba(0,200,83,0.10)", color: GREEN }}
         >
           Enterprise social media workspace
         </span>
 
-        <h1 className="mt-6 font-display text-[34px] font-extrabold leading-[1.05] tracking-tight text-white">
+        <h1 className="mt-6 font-display text-[34px] font-extrabold leading-[1.05] tracking-tight text-[#1a1a1a]">
           Secure brand rhythm.
           <br />
           <span style={{ color: GREEN }}>Total private control.</span>
         </h1>
-        <p className="mt-4 max-w-md text-[14px] leading-relaxed" style={{ color: "#b0bec5" }}>
+        <p className="mt-4 max-w-md text-[14px] leading-relaxed text-muted-foreground">
           Isolated company workspaces, direct REST API syndication, automated AI scheduling, and real-time cross-channel analytics.
         </p>
 
-        <div className="mt-7 rounded-2xl border border-white/10 bg-white/95 p-5 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.6)]">
+        <div className="mt-7 rounded-2xl border border-border bg-white p-5 shadow-[0_24px_50px_-40px_rgba(20,30,50,0.4)]">
           <ul className="space-y-3">
             {FEATURES.map((f, i) => (
               <li key={f} className="flex items-start gap-2.5 text-[13px]">
                 <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" style={{ color: GREEN }} />
-                <span className={cn(i === 0 ? "font-bold uppercase tracking-wide text-brand-ink" : "font-medium text-brand-ink/70")}>{f}</span>
+                <span className={cn(i === 0 ? "font-bold uppercase tracking-wide text-[#1a1a1a]" : "font-medium text-[#1a1a1a]/70")}>{f}</span>
               </li>
             ))}
           </ul>
         </div>
       </div>
 
-      <p className="text-[11.5px]" style={{ color: "#9e9e9e" }}>Kyle Solutions Private Limited · Self-hosted & Verified</p>
+      <p className="text-[11.5px] text-muted-foreground">Kyle Solutions Private Limited · Self-hosted & Verified</p>
     </div>
   );
 }
