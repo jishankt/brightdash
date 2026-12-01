@@ -14,7 +14,7 @@ import {
   Workflow,
   X,
 } from "lucide-react";
-import { Link, useLocation } from "@tanstack/react-router";
+import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { workspace } from "@/lib/dashboardData";
@@ -27,8 +27,8 @@ const NAV = [
       { label: "Studio composer", icon: PenLine, to: "/studio-composer" },
       { label: "Post management", icon: Layers, to: "/post-management", badge: "394" },
       { label: "Scheduler & queue", icon: CalendarClock, to: "/scheduler" },
-      { label: "AI autopilot", icon: Sparkles },
-      { label: "Flow automations", icon: Workflow },
+      { label: "AI autopilot", icon: Sparkles, to: "/ai-autopilot" },
+      { label: "Flow automations", icon: Workflow, to: "/flow-automations" },
     ],
   },
   {
@@ -47,6 +47,7 @@ const NAV = [
 
 export default function AppSidebar({ open, onClose }) {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
 
   return (
     <>
@@ -164,7 +165,7 @@ export default function AppSidebar({ open, onClose }) {
           <span className="block text-[10.5px] text-muted-foreground">@admin · Super Admin</span>
         </span>
         <button
-          onClick={() => toast("Account sign-in is next up.")}
+          onClick={() => navigate({ to: "/login" })}
           className="ml-auto grid h-7 w-7 place-items-center rounded-lg text-muted-foreground hover:bg-muted"
           aria-label="Sign out"
         >
