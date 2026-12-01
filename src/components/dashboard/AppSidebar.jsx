@@ -23,7 +23,7 @@ const NAV = [
   {
     group: "Publish",
     items: [
-      { label: "Overview", icon: LayoutDashboard, to: "/" },
+      { label: "Overview", icon: LayoutDashboard, to: "/overview" },
       { label: "Studio composer", icon: PenLine, to: "/studio-composer" },
       { label: "Post management", icon: Layers, to: "/post-management", badge: "394" },
       { label: "Scheduler & queue", icon: CalendarClock, to: "/scheduler" },
