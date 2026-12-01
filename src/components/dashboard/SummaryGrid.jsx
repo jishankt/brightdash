@@ -1,10 +1,10 @@
 import { summary } from "@/lib/dashboardData";
 
 const TONES = {
-  lilac: "bg-[#EFE9FF]",
-  mint: "bg-[#E1F6EA]",
-  peach: "bg-[#FFEBDB]",
-  sky: "bg-[#E5F1FF]",
+  lilac: "bg-brand-lilac",
+  mint: "bg-brand-mint",
+  lemon: "bg-brand-lemonSoft",
+  blush: "bg-brand-blush",
 };
 
 export default function SummaryGrid() {

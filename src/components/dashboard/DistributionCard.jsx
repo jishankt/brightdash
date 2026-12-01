@@ -2,7 +2,7 @@ export default function DistributionCard({ items }) {
   return (
     <section className="surface p-5 sm:p-6">
       <h2 className="font-display text-[17px] font-extrabold tracking-tight text-brand-ink">Where you show up</h2>
-      <p className="mt-0.5 text-[12.5px] text-muted-foreground">Share of reach by channel</p>
+      <p className="mt-0.5 text-[12.5px] text-muted-foreground">Live distribution of 394 published posts</p>
 
       {items.length === 0 ? (
         <p className="mt-6 text-[12.5px] text-muted-foreground">No channel matches your search.</p>

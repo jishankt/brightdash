@@ -3,11 +3,8 @@ import { toast } from "sonner";
 
 export default function AiCard() {
   return (
-    <section className="relative overflow-hidden rounded-[22px] bg-brand-lemon/70 p-5 sm:p-6">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-white/50 blur-2xl"
-      />
+    <section className="relative overflow-hidden rounded-[22px] bg-brand-lemonSoft p-5 sm:p-6">
+      <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-white/50 blur-2xl" />
       <span className="relative inline-flex items-center gap-1.5 rounded-full bg-white/70 px-2.5 py-1 text-[10.5px] font-extrabold uppercase tracking-[0.12em] text-brand-ink/70">
         <Sparkles className="h-3 w-3" />
         A little help from AI
@@ -22,7 +19,7 @@ export default function AiCard() {
       </p>
       <button
         onClick={() => toast("AI autopilot is next up.")}
-        className="relative mt-4 inline-flex items-center gap-1.5 text-[12.5px] font-bold text-brand-ink underline decoration-brand-ink/25 decoration-2 underline-offset-4 transition-colors hover:decoration-brand-ink"
+        className="relative mt-4 inline-flex items-center gap-1.5 text-[12.5px] font-bold text-brand-violet underline decoration-brand-violet/25 decoration-2 underline-offset-4 transition-colors hover:decoration-brand-violet"
       >
         Open AI autopilot
         <ArrowRight className="h-3.5 w-3.5" />

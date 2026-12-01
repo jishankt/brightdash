@@ -14,15 +14,19 @@ export default {
   		},
   		colors: {
   			brand: {
-  				ink: '#1E1712',
-  				cream: '#FBF7F1',
-  				tangerine: '#FF6B35',
-  				mango: '#FFB07C',
+  				ink: '#1F2030',
+  				cream: '#F8F7FA',
+  				violet: '#6D28D9',
+  				violetSoft: '#F2EBFB',
+  				indigo: '#6366F1',
+  				tangerine: '#FF8A3D',
   				lemon: '#FFE066',
-  				mint: '#DFF5EC',
+  				lemonSoft: '#FEF3C7',
+  				mint: '#E6F7EF',
+  				green: '#10B981',
   				lagoon: '#12A594',
-  				blush: '#FFD9E2',
-  				lilac: '#E9E2FF'
+  				blush: '#FFE3EC',
+  				lilac: '#EDE9FF'
   			},
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
