@@ -17,34 +17,37 @@ const FEATURES = [
 
 function BrandPanel() {
   return (
-    <div className="hidden w-[42%] max-w-[560px] shrink-0 flex-col justify-between border-r border-border bg-white px-10 py-12 lg:flex">
+    <div className="hidden w-[42%] max-w-[560px] shrink-0 flex-col justify-between px-10 py-12 lg:flex" style={{ background: "#15171A" }}>
       <div>
         <div className="flex items-center gap-2.5">
           <img src={LOGO} alt="Octopus Reach" className="h-9 w-9 rounded-xl object-cover" />
           <span className="font-display text-[17px] font-extrabold tracking-tight" style={{ color: BRAND_BLUE }}>
             octopus reach
           </span>
-          <span className="ml-1 h-2 w-2 rounded-full bg-brand-violet" />
+          <span className="ml-1 h-2 w-2 rounded-full bg-brand-green" />
         </div>
 
-        <span className="mt-7 inline-block rounded-full border border-brand-violet/30 bg-brand-violetSoft px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.14em] text-brand-violet">
+        <span
+          className="mt-7 inline-block rounded-full border px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.14em]"
+          style={{ borderColor: "rgba(102,213,168,0.35)", background: "rgba(102,213,168,0.12)", color: "#66D5A8" }}
+        >
           Enterprise social media workspace
         </span>
 
-        <h1 className="mt-6 font-display text-[34px] font-extrabold leading-[1.05] tracking-tight text-brand-ink">
+        <h1 className="mt-6 font-display text-[34px] font-extrabold leading-[1.05] tracking-tight text-white">
           Secure brand rhythm.
           <br />
-          <span className="text-brand-violet">Total private control.</span>
+          <span style={{ color: "#2ECC71" }}>Total private control.</span>
         </h1>
-        <p className="mt-4 max-w-md text-[14px] leading-relaxed text-brand-ink/55">
+        <p className="mt-4 max-w-md text-[14px] leading-relaxed" style={{ color: "#A0A0A0" }}>
           Isolated company workspaces, direct REST API syndication, automated AI scheduling, and real-time cross-channel analytics.
         </p>
 
-        <div className="mt-7 rounded-2xl border border-border bg-brand-cream/60 p-5">
+        <div className="mt-7 rounded-2xl border border-white/10 bg-white/95 p-5 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.6)]">
           <ul className="space-y-3">
             {FEATURES.map((f, i) => (
               <li key={f} className="flex items-start gap-2.5 text-[13px]">
-                <ShieldCheck className={cn("mt-0.5 h-4 w-4 shrink-0", i === 0 ? "text-brand-green" : "text-brand-violet")} />
+                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand-green" />
                 <span className={cn(i === 0 ? "font-bold uppercase tracking-wide text-brand-ink" : "font-medium text-brand-ink/70")}>{f}</span>
               </li>
             ))}
@@ -52,7 +55,7 @@ function BrandPanel() {
         </div>
       </div>
 
-      <p className="text-[11.5px] text-muted-foreground">Kyle Solutions Private Limited · Self-hosted & Verified</p>
+      <p className="text-[11.5px]" style={{ color: "#8A8F98" }}>Kyle Solutions Private Limited · Self-hosted & Verified</p>
     </div>
   );
 }
@@ -63,7 +66,7 @@ function Input({ icon: Icon, ...props }) {
       <Icon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
       <input
         {...props}
-        className="h-12 w-full rounded-xl border border-border bg-brand-cream/50 pl-10 pr-3 text-[14px] text-brand-ink outline-none transition-shadow placeholder:text-muted-foreground/80 focus:border-brand-violet/50 focus:bg-white focus:ring-4 focus:ring-brand-violet/10"
+        className="h-12 w-full rounded-xl border border-border bg-white pl-10 pr-3 text-[14px] text-brand-ink shadow-[0_1px_2px_rgba(16,24,40,0.04)] outline-none transition-shadow placeholder:text-muted-foreground/80 focus:border-brand-violet/50 focus:ring-4 focus:ring-brand-violet/10"
       />
     </div>
   );
@@ -154,7 +157,7 @@ export default function WorkspaceAuth() {
   }
 
   return (
-    <div className="flex min-h-screen bg-brand-cream">
+    <div className="flex min-h-screen" style={{ background: "#F8F9FA" }}>
       <BrandPanel />
 
       <div className="flex flex-1 flex-col px-6 py-10 sm:px-12 lg:px-16">
@@ -206,7 +209,7 @@ export default function WorkspaceAuth() {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       required
-                      className="h-12 w-full rounded-xl border border-border bg-brand-cream/50 pl-10 pr-16 text-[14px] text-brand-ink outline-none transition-shadow placeholder:text-muted-foreground/80 focus:border-brand-violet/50 focus:bg-white focus:ring-4 focus:ring-brand-violet/10"
+                      className="h-12 w-full rounded-xl border border-border bg-white pl-10 pr-16 text-[14px] text-brand-ink shadow-[0_1px_2px_rgba(16,24,40,0.04)] outline-none transition-shadow placeholder:text-muted-foreground/80 focus:border-brand-violet/50 focus:ring-4 focus:ring-brand-violet/10"
                     />
                     <button type="button" onClick={() => setShowPw((s) => !s)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[11.5px] font-semibold text-muted-foreground hover:text-brand-violet">
                       {showPw ? "Hide" : "Show"}
@@ -252,7 +255,7 @@ export default function WorkspaceAuth() {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       required
-                      className="h-12 w-full rounded-xl border border-border bg-brand-cream/50 pl-10 pr-16 text-[14px] text-brand-ink outline-none transition-shadow placeholder:text-muted-foreground/80 focus:border-brand-violet/50 focus:bg-white focus:ring-4 focus:ring-brand-violet/10"
+                      className="h-12 w-full rounded-xl border border-border bg-white pl-10 pr-16 text-[14px] text-brand-ink shadow-[0_1px_2px_rgba(16,24,40,0.04)] outline-none transition-shadow placeholder:text-muted-foreground/80 focus:border-brand-violet/50 focus:ring-4 focus:ring-brand-violet/10"
                     />
                     <button type="button" onClick={() => setShowPw((s) => !s)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[11.5px] font-semibold text-muted-foreground hover:text-brand-violet">
                       {showPw ? "Hide" : "Show"}
@@ -288,7 +291,7 @@ export default function WorkspaceAuth() {
                   inputMode="numeric"
                   autoFocus
                   placeholder="------"
-                  className="h-14 w-full rounded-xl border border-border bg-brand-cream/50 text-center text-[22px] font-bold tracking-[0.5em] text-brand-ink outline-none focus:border-brand-violet/50 focus:bg-white focus:ring-4 focus:ring-brand-violet/10"
+                  className="h-14 w-full rounded-xl border border-border bg-white text-center text-[22px] font-bold tracking-[0.5em] text-brand-ink shadow-[0_1px_2px_rgba(16,24,40,0.04)] outline-none focus:border-brand-violet/50 focus:ring-4 focus:ring-brand-violet/10"
                 />
                 {error ? <p className="text-[12.5px] font-medium text-destructive">{error}</p> : null}
                 <button
