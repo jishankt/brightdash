@@ -13,6 +13,9 @@ import {
   TrendingUp,
   Workflow,
   X,
+  Plug,
+  Settings,
+  HelpCircle,
 } from "lucide-react";
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
@@ -40,7 +43,15 @@ const NAV = [
     items: [
       { label: "Analytics & insights", icon: TrendingUp, to: "/analytics" },
       { label: "Engagement inbox", icon: Inbox, to: "/engagement-inbox", badge: "1" },
-      { label: "Published history", icon: History },
+      { label: "Published history", icon: History, to: "/published-history" },
+    ],
+  },
+  {
+    group: "Workspace",
+    items: [
+      { label: "Channels", icon: Plug, to: "/channels", badge: "6/6" },
+      { label: "Workspace settings", icon: Settings, to: "/workspace-settings" },
+      { label: "Help & guides", icon: HelpCircle, to: "/help-guides" },
     ],
   },
 ];
