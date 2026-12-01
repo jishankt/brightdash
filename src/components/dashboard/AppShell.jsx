@@ -14,7 +14,7 @@ export default function AppShell({ title, children }) {
           className="pointer-events-none fixed inset-0 -z-10"
           style={{
             backgroundImage:
-              "radial-gradient(50% 38% at 8% -2%, #EDE9FF 0%, rgba(237,233,255,0) 60%), radial-gradient(42% 30% at 96% 0%, #FFE3EC 0%, rgba(255,227,236,0) 58%)",
+              "radial-gradient(50% 38% at 8% -2%, #D1FAE5 0%, rgba(209,250,229,0) 60%), radial-gradient(42% 30% at 96% 0%, #CFFAFE 0%, rgba(207,250,254,0) 58%)",
           }}
         />
         <AppSidebar open={open} onClose={() => setOpen(false)} />

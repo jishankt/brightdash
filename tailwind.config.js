@@ -16,8 +16,8 @@ export default {
   			brand: {
   				ink: '#1F2030',
   				cream: '#F8F7FA',
-  				violet: '#6D28D9',
-  				violetSoft: '#F2EBFB',
+  				violet: '#10B981',
+  				violetSoft: '#D1FAE5',
   				indigo: '#6366F1',
   				tangerine: '#FF8A3D',
   				lemon: '#FFE066',
