@@ -1,6 +1,9 @@
+import { useState } from "react";
 import {
   CalendarClock,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Globe,
   History,
   Inbox,
@@ -58,7 +61,8 @@ const NAV = [
 export default function AppSidebar({ open, onClose }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const expanded = open;
+  const [pinned, setPinned] = useState(false);
+  const expanded = pinned || open;
 
   return (
     <>
@@ -161,6 +165,17 @@ export default function AppSidebar({ open, onClose }) {
             </div>
           ))}
         </nav>
+
+        <div className={cn("px-3 pb-1 pt-1", expanded ? "" : "flex justify-center")}>
+          <button
+            onClick={() => setPinned((p) => !p)}
+            className="flex items-center gap-2 rounded-xl px-3 py-2 text-[12.5px] font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            aria-label={expanded ? "Collapse sidebar" : "Expand sidebar"}
+          >
+            {expanded ? <ChevronLeft className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+            {expanded && <span>Collapse</span>}
+          </button>
+        </div>
 
         {expanded ? (
           <div className="mx-3 mb-3 rounded-2xl bg-brand-mint/70 p-3.5">
