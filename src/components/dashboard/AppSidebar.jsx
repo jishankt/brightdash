@@ -83,7 +83,7 @@ export default function AppSidebar({ open, onClose }) {
       >
         <div className={cn("flex items-center px-3 pb-4 pt-5", expanded ? "" : "justify-center")}>
           {expanded ? (
-            <div className="flex items-center gap-2">
+            <div className="flex items-center justify-center gap-2.5">
               <span className="grid h-9 w-9 shrink-0 overflow-hidden rounded-xl">
                 <img
                   src="https://base44.app/api/apps/6b0e5fbf28924157bd6f576e/files/mp/public/6b0e5fbf28924157bd6f576e/2ec81405e332509ee2f217c07fcd33e0_octopuslogomark.png"
@@ -91,8 +91,8 @@ export default function AppSidebar({ open, onClose }) {
                   className="h-full w-full object-cover"
                 />
               </span>
-              <span className="font-display text-[17px] font-extrabold tracking-tight text-brand-ink">
-                Octopus <span className="text-brand-violet">Reach</span>
+              <span className="font-serif text-[19px] font-bold leading-none tracking-tight text-brand-ink">
+                Octopus Reach
               </span>
             </div>
           ) : (
