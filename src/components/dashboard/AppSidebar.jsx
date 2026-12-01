@@ -84,25 +84,21 @@ export default function AppSidebar({ open, onClose }) {
         <div className={cn("flex items-center px-3 pb-4 pt-5", expanded ? "" : "justify-center")}>
           {expanded ? (
             <div className="flex items-center justify-center gap-2.5">
-              <span className="grid h-9 w-9 shrink-0 overflow-hidden rounded-xl">
-                <img
-                  src="https://base44.app/api/apps/6b0e5fbf28924157bd6f576e/files/mp/public/6b0e5fbf28924157bd6f576e/2ec81405e332509ee2f217c07fcd33e0_octopuslogomark.png"
-                  alt="Octopus Reach"
-                  className="h-full w-full object-cover"
-                />
-              </span>
-              <span className="font-serif text-[19px] font-bold leading-none tracking-tight text-brand-ink">
+              <img
+                src="https://base44.app/api/apps/6b0e5fbf28924157bd6f576e/files/mp/public/6b0e5fbf28924157bd6f576e/3b222fe26c25712e692b3d72fec3ba02_octopuslogomark.png"
+                alt="Octopus Reach"
+                className="h-9 w-9 shrink-0 rounded-xl object-cover"
+              />
+              <span className="font-display text-[19px] font-bold leading-none tracking-tight" style={{ color: "#5AA6DD" }}>
                 Octopus Reach
               </span>
             </div>
           ) : (
-            <span className="grid h-9 w-9 shrink-0 overflow-hidden rounded-xl">
-              <img
-                src="https://base44.app/api/apps/6b0e5fbf28924157bd6f576e/files/mp/public/6b0e5fbf28924157bd6f576e/2ec81405e332509ee2f217c07fcd33e0_octopuslogomark.png"
-                alt="Octopus Reach"
-                className="h-full w-full object-cover"
-              />
-            </span>
+            <img
+              src="https://base44.app/api/apps/6b0e5fbf28924157bd6f576e/files/mp/public/6b0e5fbf28924157bd6f576e/3b222fe26c25712e692b3d72fec3ba02_octopuslogomark.png"
+              alt="Octopus Reach"
+              className="h-9 w-9 shrink-0 rounded-xl object-cover"
+            />
           )}
         </div>
 

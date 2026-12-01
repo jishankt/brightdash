@@ -1,16 +1,17 @@
 import { Link } from "@tanstack/react-router";
-import { Radar, Moon, ArrowUpRight } from "lucide-react";
+import { Moon, ArrowUpRight } from "lucide-react";
+
+const LOGO = "https://base44.app/api/apps/6b0e5fbf28924157bd6f576e/files/mp/public/6b0e5fbf28924157bd6f576e/3b222fe26c25712e692b3d72fec3ba02_octopuslogomark.png";
+const BRAND_BLUE = "#5AA6DD";
 
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 border-b border-border/50 bg-background/60 backdrop-blur-2xl">
       <div className="mx-auto flex h-16 max-w-[1280px] items-center gap-6 px-5 sm:px-8">
         <Link to="/" className="flex items-center gap-2.5">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-brand-violet to-brand-lagoon text-white shadow-[0_10px_24px_-10px_rgba(16,185,129,0.7)]">
-            <Radar className="h-[18px] w-[18px]" strokeWidth={2.4} />
-          </span>
-          <span className="font-display text-[17px] font-extrabold tracking-tight text-brand-ink">
-            octopus<span className="text-brand-violet"> reach</span>
+          <img src={LOGO} alt="Octopus Reach" className="h-9 w-9 rounded-xl object-cover shadow-[0_10px_24px_-10px_rgba(90,166,221,0.6)]" />
+          <span className="font-display text-[17px] font-extrabold tracking-tight" style={{ color: BRAND_BLUE }}>
+            octopus reach
           </span>
         </Link>
         <nav className="ml-2 hidden items-center gap-1 rounded-full border border-border bg-card/60 p-1 text-[13px] font-medium text-muted-foreground xl:flex">
@@ -47,10 +48,8 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-[1280px] gap-8 px-5 py-12 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <div className="flex items-center gap-2.5">
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand-violet text-white">
-              <Radar className="h-4 w-4" strokeWidth={2.4} />
-            </span>
-            <span className="text-[14px] font-bold text-brand-ink">octopus reach</span>
+            <img src={LOGO} alt="Octopus Reach" className="h-8 w-8 rounded-lg object-cover" />
+            <span className="text-[14px] font-bold" style={{ color: BRAND_BLUE }}>octopus reach</span>
           </div>
           <p className="mt-3 max-w-xs text-[13px] leading-relaxed text-muted-foreground">
             A calm, private content workspace. Write once, publish everywhere, keep your data on your own server.
