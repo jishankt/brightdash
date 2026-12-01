@@ -18,7 +18,7 @@ export default function AppShell({ title, children }) {
           }}
         />
         <AppSidebar open={open} onClose={() => setOpen(false)} />
-        <div className="lg:pl-[272px]">
+        <div className="lg:pl-[84px]">
           <TopBar title={title} onMenu={() => setOpen(true)} />
           <main className="mx-auto w-full max-w-[1440px] px-4 pb-20 pt-5 sm:px-6 lg:px-8">{children}</main>
         </div>
