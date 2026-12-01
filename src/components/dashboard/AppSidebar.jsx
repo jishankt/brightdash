@@ -176,7 +176,7 @@ export default function AppSidebar({ open, onClose }) {
         <div className={cn("px-3 pb-1 pt-1", expanded ? "flex justify-center" : "flex justify-center")}>
           <button
             onClick={() => setPinned((p) => !p)}
-            className="grid h-8 w-8 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            className="grid h-8 w-8 place-items-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             aria-label={expanded ? "Collapse sidebar" : "Expand sidebar"}
           >
             {expanded ? <ChevronLeft className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
