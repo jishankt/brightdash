@@ -1,6 +1,24 @@
-import { Menu, Search } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Menu, Moon, Search, Sun } from "lucide-react";
+import { useTheme } from "next-themes";
 import { useSearch } from "./search-context";
 import { workspace } from "@/lib/dashboardData";
+
+function ThemeToggle() {
+  const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const dark = mounted && theme === "dark";
+  return (
+    <button
+      onClick={() => setTheme(dark ? "light" : "dark")}
+      className="grid h-9 w-9 place-items-center rounded-xl border border-border bg-card text-foreground"
+      aria-label="Toggle dark mode"
+    >
+      {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+    </button>
+  );
+}
 
 export default function TopBar({ title, onMenu }) {
   const { query, setQuery } = useSearch();
@@ -10,7 +28,7 @@ export default function TopBar({ title, onMenu }) {
       <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center gap-3 px-4 sm:px-6 lg:px-8">
         <button
           onClick={onMenu}
-          className="grid h-9 w-9 place-items-center rounded-xl border border-border bg-white text-brand-ink lg:hidden"
+          className="grid h-9 w-9 place-items-center rounded-xl border border-border bg-card text-foreground lg:hidden"
           aria-label="Open menu"
         >
           <Menu className="h-4 w-4" />
@@ -19,7 +37,7 @@ export default function TopBar({ title, onMenu }) {
         <div className="hidden items-center gap-2 text-[13px] sm:flex">
           <span className="text-muted-foreground">Workspace</span>
           <span className="text-border">/</span>
-          <span className="font-semibold text-brand-ink">{title}</span>
+          <span className="font-semibold text-foreground">{title}</span>
         </div>
 
         <div className="ml-auto flex items-center gap-2 sm:gap-3">
@@ -38,15 +56,17 @@ export default function TopBar({ title, onMenu }) {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search anything"
               aria-label="Search"
-              className="h-9 w-52 rounded-full border border-border bg-white pl-9 pr-3 text-[13px] text-brand-ink outline-none transition-shadow placeholder:text-muted-foreground/80 focus:border-brand-violet/50 focus:ring-4 focus:ring-brand-violet/15 xl:w-64"
+              className="h-9 w-52 rounded-full border border-border bg-card pl-9 pr-3 text-[13px] text-foreground outline-none transition-shadow placeholder:text-muted-foreground/80 focus:border-brand-violet/50 focus:ring-4 focus:ring-brand-violet/15 xl:w-64"
             />
           </div>
 
-          <div className="flex items-center gap-2 rounded-full border border-border bg-white py-1 pl-1 pr-2.5">
+          <ThemeToggle />
+
+          <div className="flex items-center gap-2 rounded-full border border-border bg-card py-1 pl-1 pr-2.5">
             <span className="grid h-7 w-7 place-items-center rounded-full bg-brand-violet text-[10.5px] font-bold text-white">
               {workspace.initials}
             </span>
-            <span className="hidden text-[12.5px] font-semibold text-brand-ink sm:block">{workspace.name}</span>
+            <span className="hidden text-[12.5px] font-semibold text-foreground sm:block">{workspace.name}</span>
           </div>
         </div>
       </div>

@@ -42,6 +42,34 @@
     --sidebar-border: 250 22% 92%;
     --sidebar-ring: 263 70% 50%;
   }
+  .dark {
+    --background: 250 22% 8%;
+    --foreground: 260 20% 95%;
+    --card: 250 18% 11%;
+    --card-foreground: 260 20% 95%;
+    --popover: 250 18% 12%;
+    --popover-foreground: 260 20% 95%;
+    --primary: 263 70% 64%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 250 16% 16%;
+    --secondary-foreground: 262 60% 78%;
+    --muted: 250 16% 15%;
+    --muted-foreground: 260 10% 66%;
+    --accent: 263 38% 20%;
+    --accent-foreground: 262 60% 82%;
+    --destructive: 350 84% 62%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 250 14% 20%;
+    --input: 250 14% 20%;
+    --ring: 263 70% 64%;
+    --sidebar-background: 250 18% 9%;
+    --sidebar-foreground: 260 20% 95%;
+    --sidebar-primary: 263 70% 64%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 250 16% 16%;
+    --sidebar-accent-foreground: 262 60% 82%;
+    --sidebar-border: 250 14% 18%;
+  }
 }
 
 @layer base {
@@ -64,7 +92,7 @@
   .surface {
     border-radius: 1.3rem;
     border: 1px solid hsl(var(--border));
-    background: #ffffff;
+    background: hsl(var(--card));
     box-shadow: 0 1px 2px rgba(40, 30, 70, 0.04), 0 24px 48px -40px rgba(40, 30, 70, 0.4);
   }
 
@@ -85,7 +113,7 @@
     width: 100%;
     border-radius: 0.7rem;
     border: 1px solid hsl(var(--border));
-    background: #fbfbfe;
+    background: hsl(var(--secondary));
     padding: 0.55rem 0.8rem;
     font-size: 13px;
     color: hsl(var(--foreground));

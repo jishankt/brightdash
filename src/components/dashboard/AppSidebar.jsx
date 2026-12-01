@@ -72,7 +72,7 @@ export default function AppSidebar({ open, onClose }) {
       />
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-50 flex w-[272px] flex-col border-r border-border bg-white/95 backdrop-blur-xl transition-transform duration-300 ease-out lg:translate-x-0",
+          "fixed inset-y-0 left-0 z-50 flex w-[272px] flex-col border-r border-border bg-sidebar/95 backdrop-blur-xl transition-transform duration-300 ease-out lg:translate-x-0",
           open ? "translate-x-0" : "-translate-x-full"
         )}
       >
@@ -81,7 +81,7 @@ export default function AppSidebar({ open, onClose }) {
           <Radar className="h-[18px] w-[18px]" strokeWidth={2.4} />
           <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-brand-tangerine" />
         </span>
-        <span className="font-display text-[17px] font-extrabold tracking-tight text-brand-ink">
+        <span className="font-display text-[17px] font-extrabold tracking-tight text-foreground">
           octopus<span className="text-brand-violet"> reach</span>
         </span>
       </div>
@@ -89,13 +89,13 @@ export default function AppSidebar({ open, onClose }) {
       <div className="px-4">
         <button
           onClick={() => toast("Company switching is next up.")}
-          className="flex w-full items-center gap-2.5 rounded-xl border border-border bg-brand-cream/70 px-3 py-2.5 text-left"
+          className="flex w-full items-center gap-2.5 rounded-xl border border-border bg-muted/60 px-3 py-2.5 text-left"
         >
           <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand-violet text-[11px] font-bold text-white">
             {workspace.initials}
           </span>
           <span className="min-w-0">
-            <span className="block truncate text-[12px] font-semibold leading-tight text-brand-ink">
+            <span className="block truncate text-[12px] font-semibold leading-tight text-foreground">
               {workspace.name}
             </span>
             <span className="block text-[10.5px] text-muted-foreground">Switch company</span>
@@ -122,7 +122,7 @@ export default function AppSidebar({ open, onClose }) {
                       <span
                         className={cn(
                           "ml-auto rounded-full px-2 py-0.5 text-[10.5px] font-bold",
-                          active ? "bg-brand-violet text-white" : "bg-muted text-brand-ink/70"
+                          active ? "bg-brand-violet text-white" : "bg-muted text-foreground/70"
                         )}
                       >
                         {item.badge}
@@ -138,7 +138,7 @@ export default function AppSidebar({ open, onClose }) {
                         to={item.to}
                         className={cn(
                           "group flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13.5px] transition-colors",
-                          active ? "bg-brand-violetSoft font-semibold text-brand-violet" : "text-muted-foreground hover:bg-muted/60"
+                          active ? "bg-primary/10 font-semibold text-primary" : "text-muted-foreground hover:bg-muted/60"
                         )}
                       >
                         {inner}
@@ -170,7 +170,7 @@ export default function AppSidebar({ open, onClose }) {
           {workspace.initials}
         </span>
         <span className="min-w-0">
-          <span className="block truncate text-[12.5px] font-semibold leading-tight text-brand-ink">
+          <span className="block truncate text-[12.5px] font-semibold leading-tight text-foreground">
             {workspace.name}
           </span>
           <span className="block text-[10.5px] text-muted-foreground">@admin · Super Admin</span>
