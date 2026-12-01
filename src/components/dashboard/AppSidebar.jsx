@@ -13,6 +13,7 @@ import {
   Workflow,
   X,
 } from "lucide-react";
+import { Link, useLocation } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 import { workspace } from "@/lib/dashboardData";
 
@@ -20,8 +21,8 @@ const NAV = [
   {
     group: "Publish",
     items: [
-      { label: "Overview", icon: LayoutDashboard, active: true },
-      { label: "Studio composer", icon: PenLine },
+      { label: "Overview", icon: LayoutDashboard, to: "/" },
+      { label: "Studio composer", icon: PenLine, to: "/composer" },
       { label: "Post management", icon: Layers, badge: "394" },
       { label: "Scheduler & queue", icon: CalendarClock },
       { label: "AI autopilot", icon: Sparkles },
@@ -43,6 +44,7 @@ const NAV = [
 ];
 
 export default function AppSidebar({ open, onClose }) {
+  const location = useLocation();
   return (
     <>
       <div
@@ -96,21 +98,14 @@ export default function AppSidebar({ open, onClose }) {
             <div key={section.group}>
               <p className="eyebrow px-3 pb-2 text-muted-foreground/70">{section.group}</p>
               <ul className="space-y-1">
-                {section.items.map((item) => (
-                  <li key={item.label}>
-                    <div
-                      aria-current={item.active ? "page" : undefined}
-                      className={cn(
-                        "group flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13.5px] transition-colors",
-                        item.active
-                          ? "bg-brand-tangerine/10 font-semibold text-brand-ink"
-                          : "text-muted-foreground"
-                      )}
-                    >
+                {section.items.map((item) => {
+                  const active = item.to ? location.pathname === item.to : false;
+                  const inner = (
+                    <>
                       <item.icon
                         className={cn(
                           "h-[17px] w-[17px] shrink-0",
-                          item.active ? "text-brand-tangerine" : "text-muted-foreground/80"
+                          active ? "text-brand-tangerine" : "text-muted-foreground/80"
                         )}
                         strokeWidth={2.1}
                       />
@@ -119,15 +114,32 @@ export default function AppSidebar({ open, onClose }) {
                         <span
                           className={cn(
                             "ml-auto rounded-full px-2 py-0.5 text-[10.5px] font-bold",
-                            item.active ? "bg-brand-tangerine text-white" : "bg-muted text-brand-ink/70"
+                            active ? "bg-brand-tangerine text-white" : "bg-muted text-brand-ink/70"
                           )}
                         >
                           {item.badge}
                         </span>
                       ) : null}
-                    </div>
-                  </li>
-                ))}
+                    </>
+                  );
+                  const cls = cn(
+                    "group flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13.5px] transition-colors",
+                    active
+                      ? "bg-brand-tangerine/10 font-semibold text-brand-ink"
+                      : "text-muted-foreground hover:bg-muted"
+                  );
+                  return (
+                    <li key={item.label}>
+                      {item.to ? (
+                        <Link to={item.to} aria-current={active ? "page" : undefined} className={cls}>
+                          {inner}
+                        </Link>
+                      ) : (
+                        <div className={cls}>{inner}</div>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}
