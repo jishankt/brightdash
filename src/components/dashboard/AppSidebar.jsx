@@ -9,7 +9,6 @@ import {
   LayoutDashboard,
   LogOut,
   PenLine,
-  Radar,
   Sparkles,
   TrendingUp,
   Workflow,
@@ -82,14 +81,20 @@ export default function AppSidebar({ open, onClose }) {
           expanded ? "lg:w-[272px]" : "lg:w-[84px]"
         )}
       >
-        <div className={cn("flex items-center gap-2.5 px-3 pb-4 pt-5", expanded ? "" : "justify-center")}>
-          <span className="relative grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-violet text-white shadow-[0_10px_20px_-12px_rgba(109,40,217,0.9)]">
-            <Radar className="h-[18px] w-[18px]" strokeWidth={2.4} />
-            <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-brand-tangerine" />
-          </span>
-          {expanded && (
-            <span className="font-display text-[17px] font-extrabold tracking-tight text-foreground">
-              octopus<span className="text-brand-violet"> reach</span>
+        <div className={cn("flex items-center px-3 pb-4 pt-5", expanded ? "" : "justify-center")}>
+          {expanded ? (
+            <img
+              src="https://base44.app/api/apps/6b0e5fbf28924157bd6f576e/files/mp/public/6b0e5fbf28924157bd6f576e/8772c9ce19f7a61cac8908f21fcfe50c_octopus-suites-logo.png"
+              alt="Octopus Suites"
+              className="h-9 w-auto max-w-[180px] object-contain"
+            />
+          ) : (
+            <span className="grid h-9 w-9 shrink-0 overflow-hidden rounded-xl">
+              <img
+                src="https://base44.app/api/apps/6b0e5fbf28924157bd6f576e/files/mp/public/6b0e5fbf28924157bd6f576e/8772c9ce19f7a61cac8908f21fcfe50c_octopus-suites-logo.png"
+                alt="Octopus Suites"
+                className="h-full w-full object-cover"
+              />
             </span>
           )}
         </div>
