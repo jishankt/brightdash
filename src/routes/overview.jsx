@@ -1,10 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import AppShell from "@/components/dashboard/AppShell";
-import HeroBanner from "@/components/overview/HeroBanner";
-import MetricGrid from "@/components/overview/MetricGrid";
-import PlatformCards from "@/components/overview/PlatformCards";
-import AudienceActivity from "@/components/overview/AudienceActivity";
-import DistributionPanel from "@/components/overview/DistributionPanel";
+import OverviewHeader from "@/components/overview/OverviewHeader";
+import OverviewActionBar from "@/components/overview/OverviewActionBar";
+import StatCards from "@/components/overview/StatCards";
+import MonthlyStats from "@/components/overview/MonthlyStats";
+import GoalsPanel from "@/components/overview/GoalsPanel";
+import RecentPosts from "@/components/overview/RecentPosts";
+import ChannelDonut from "@/components/overview/ChannelDonut";
+import EngagementPulse from "@/components/overview/EngagementPulse";
 
 export const Route = createFileRoute("/overview")({
   head: () => ({
@@ -20,14 +23,19 @@ function OverviewPage() {
   return (
     <AppShell title="Overview">
       <div className="space-y-5">
-        <HeroBanner />
-        <MetricGrid />
-        <PlatformCards />
-        <div className="grid gap-5 lg:grid-cols-3">
+        <OverviewHeader />
+        <OverviewActionBar />
+        <StatCards />
+        <div className="grid gap-4 lg:grid-cols-3">
           <div className="lg:col-span-2">
-            <AudienceActivity />
+            <MonthlyStats />
           </div>
-          <DistributionPanel />
+          <GoalsPanel />
+        </div>
+        <div className="grid gap-4 lg:grid-cols-3">
+          <RecentPosts />
+          <ChannelDonut />
+          <EngagementPulse />
         </div>
       </div>
     </AppShell>
