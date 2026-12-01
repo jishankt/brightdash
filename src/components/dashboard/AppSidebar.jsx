@@ -82,7 +82,7 @@ export default function AppSidebar({ open, onClose }) {
           expanded ? "lg:w-[272px]" : "lg:w-[84px]"
         )}
       >
-        <div className={cn("flex items-center gap-2.5 pb-4 pt-5", expanded ? "px-5" : "justify-center px-3")}>
+        <div className={cn("flex items-center gap-2.5 px-3 pb-4 pt-5", expanded ? "" : "justify-center")}>
           <span className="relative grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-violet text-white shadow-[0_10px_20px_-12px_rgba(109,40,217,0.9)]">
             <Radar className="h-[18px] w-[18px]" strokeWidth={2.4} />
             <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-brand-tangerine" />
@@ -94,7 +94,7 @@ export default function AppSidebar({ open, onClose }) {
           )}
         </div>
 
-        <div className="px-4">
+        <div className="px-3">
           <button
             onClick={() => toast("Company switching is next up.")}
             className={cn(
@@ -117,7 +117,7 @@ export default function AppSidebar({ open, onClose }) {
           </button>
         </div>
 
-        <nav className="mt-5 flex-1 space-y-6 overflow-y-auto px-3 pb-4">
+        <nav className={cn("mt-5 flex-1 overflow-y-auto px-3 pb-4", expanded ? "space-y-6" : "space-y-1")}>
           {NAV.map((section) => (
             <div key={section.group}>
               {expanded && <p className="eyebrow px-3 pb-2 text-muted-foreground/70">{section.group}</p>}
@@ -177,7 +177,7 @@ export default function AppSidebar({ open, onClose }) {
           </div>
         )}
 
-        <div className={cn("flex items-center gap-2.5 border-t border-border py-3.5", expanded ? "px-4" : "justify-center px-3")}>
+        <div className={cn("flex items-center gap-2.5 border-t border-border px-3 py-3.5", expanded ? "" : "justify-center")}>
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-violet text-[11.5px] font-bold text-white">
             {workspace.initials}
           </span>
