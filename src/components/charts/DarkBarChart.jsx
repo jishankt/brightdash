@@ -10,17 +10,17 @@ export default function DarkBarChart({ title, subtitle, labels, series, badge })
   const bw = slot * 0.5;
 
   return (
-    <div className="rounded-2xl bg-brand-ink p-5 text-white">
-      <div className="flex items-center justify-between">
+    <div className="surface p-5">
+      <div className="flex items-center justify-between gap-2">
         <div>
-          <h3 className="font-display text-[15px] font-extrabold tracking-tight">{title}</h3>
-          {subtitle ? <p className="text-[11.5px] text-white/50">{subtitle}</p> : null}
+          <h3 className="font-heading text-[15px] font-extrabold tracking-tight text-foreground">{title}</h3>
+          {subtitle ? <p className="text-[11.5px] text-muted-foreground">{subtitle}</p> : null}
         </div>
-        {badge ? <span className="rounded-full bg-white/10 px-2.5 py-1 text-[10.5px] font-semibold text-white/70">{badge}</span> : null}
+        {badge ? <span className="shrink-0 rounded-full bg-muted px-2.5 py-1 text-[10.5px] font-semibold text-muted-foreground">{badge}</span> : null}
       </div>
-      <div className="mt-3 flex items-center gap-4">
+      <div className="mt-3 flex flex-wrap items-center gap-4">
         {series.map((s) => (
-          <span key={s.name} className="flex items-center gap-1.5 text-[11.5px] text-white/75">
+          <span key={s.name} className="flex items-center gap-1.5 text-[11.5px] text-foreground/75">
             <span className="h-2 w-2 rounded-full" style={{ background: s.color }} /> {s.name}
           </span>
         ))}
@@ -28,7 +28,7 @@ export default function DarkBarChart({ title, subtitle, labels, series, badge })
       <svg viewBox={`0 0 ${W} ${H}`} className="mt-2 w-full">
         {[0, 1, 2, 3].map((i) => {
           const gy = PAD.top + (innerH * i) / 3;
-          return <line key={i} x1={PAD.left} x2={W - PAD.right} y1={gy} y2={gy} stroke="#ffffff" strokeOpacity="0.07" />;
+          return <line key={i} x1={PAD.left} x2={W - PAD.right} y1={gy} y2={gy} style={{ stroke: "hsl(var(--border))" }} />;
         })}
         {labels.map((l, i) => {
           let acc = 0;
@@ -40,7 +40,7 @@ export default function DarkBarChart({ title, subtitle, labels, series, badge })
                 acc += h;
                 return <rect key={s.name} x={cx - bw / 2} y={PAD.top + innerH - acc} width={bw} height={h} rx="3" fill={s.color} />;
               })}
-              <text x={cx} y={H - 6} textAnchor="middle" fontSize="10.5" fill="rgba(255,255,255,0.45)">
+              <text x={cx} y={H - 6} textAnchor="middle" fontSize="10.5" style={{ fill: "hsl(var(--muted-foreground))" }}>
                 {l}
               </text>
             </g>

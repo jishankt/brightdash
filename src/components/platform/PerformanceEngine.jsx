@@ -20,19 +20,19 @@ export default function PerformanceEngine({ trajectoryLabels = trajectoryLabelsD
   const [range, setRange] = useState("Daily");
   return (
     <section>
-      <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+      <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="font-display text-[20px] font-extrabold tracking-tight text-brand-ink">Dynamic Performance Engine</h2>
+          <h2 className="font-heading text-[22px] font-extrabold tracking-tight text-foreground">Dynamic Performance Engine</h2>
           <p className="text-[13px] text-muted-foreground">Live real-time telemetry from connected platform feeds & audience interactions</p>
         </div>
-        <div className="flex gap-1 rounded-full border border-border bg-white p-1">
+        <div className="flex gap-1 rounded-full border border-border bg-card p-1">
           {RANGES.map((r) => (
             <button
               key={r}
               onClick={() => setRange(r)}
               className={cn(
-                "rounded-full px-3 py-1.5 text-[12px] font-semibold transition-colors",
-                range === r ? "bg-brand-violet text-white" : "text-muted-foreground hover:text-brand-ink"
+                "rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-colors",
+                range === r ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
               )}
             >
               {r}

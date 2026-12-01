@@ -22,18 +22,18 @@ export default function DarkLineChart({ title, subtitle, labels, series, badge, 
   };
 
   return (
-    <div className="rounded-2xl bg-brand-ink p-5 text-white">
-      <div className="flex items-center justify-between">
+    <div className="surface p-5">
+      <div className="flex items-center justify-between gap-2">
         <div>
-          <h3 className="font-display text-[15px] font-extrabold tracking-tight">{title}</h3>
-          {subtitle ? <p className="text-[11.5px] text-white/50">{subtitle}</p> : null}
+          <h3 className="font-heading text-[15px] font-extrabold tracking-tight text-foreground">{title}</h3>
+          {subtitle ? <p className="text-[11.5px] text-muted-foreground">{subtitle}</p> : null}
         </div>
-        {badge ? <span className="rounded-full bg-white/10 px-2.5 py-1 text-[10.5px] font-semibold text-white/70">{badge}</span> : null}
+        {badge ? <span className="shrink-0 rounded-full bg-muted px-2.5 py-1 text-[10.5px] font-semibold text-muted-foreground">{badge}</span> : null}
       </div>
-      {rightLabel ? <p className="mt-2 text-right font-display text-[18px] font-extrabold text-white">{rightLabel}</p> : null}
-      <div className="mt-3 flex items-center gap-4">
+      {rightLabel ? <p className="mt-2 text-right font-heading text-[18px] font-extrabold text-foreground">{rightLabel}</p> : null}
+      <div className="mt-3 flex flex-wrap items-center gap-4">
         {series.map((s) => (
-          <span key={s.name} className="flex items-center gap-1.5 text-[11.5px] text-white/75">
+          <span key={s.name} className="flex items-center gap-1.5 text-[11.5px] text-foreground/75">
             <span className="h-2 w-2 rounded-full" style={{ background: s.color }} /> {s.name}
           </span>
         ))}
@@ -41,13 +41,30 @@ export default function DarkLineChart({ title, subtitle, labels, series, badge, 
       <svg viewBox={`0 0 ${W} ${H}`} className="mt-2 w-full">
         {[0, 1, 2, 3].map((i) => {
           const gy = PAD.top + (innerH * i) / 3;
-          return <line key={i} x1={PAD.left} x2={W - PAD.right} y1={gy} y2={gy} stroke="#ffffff" strokeOpacity="0.07" />;
+          return <line key={i} x1={PAD.left} x2={W - PAD.right} y1={gy} y2={gy} style={{ stroke: "hsl(var(--border))" }} />;
         })}
         {series.map((s) => (
-          <path key={s.name} d={line(s.data)} fill="none" stroke={s.color} strokeWidth="2.5" strokeLinecap="round" strokeDasharray={s.dashed ? "5 6" : undefined} opacity={s.dashed ? 0.8 : 1} className="chart-line" />
+          <path
+            key={s.name}
+            d={line(s.data)}
+            fill="none"
+            stroke={s.color}
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeDasharray={s.dashed ? "5 6" : undefined}
+            opacity={s.dashed ? 0.7 : 1}
+            className="chart-line"
+          />
         ))}
         {labels.map((l, i) => (
-          <text key={l + i} x={x(i)} y={H - 6} textAnchor={i === 0 ? "start" : i === labels.length - 1 ? "end" : "middle"} fontSize="10.5" fill="rgba(255,255,255,0.45)">
+          <text
+            key={l + i}
+            x={x(i)}
+            y={H - 6}
+            textAnchor={i === 0 ? "start" : i === labels.length - 1 ? "end" : "middle"}
+            fontSize="10.5"
+            style={{ fill: "hsl(var(--muted-foreground))" }}
+          >
             {l}
           </text>
         ))}
