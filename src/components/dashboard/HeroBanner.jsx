@@ -8,7 +8,7 @@ export default function HeroBanner() {
       className="relative overflow-hidden rounded-[26px] px-6 py-8 sm:px-9 sm:py-10"
       style={{
         backgroundImage:
-          "linear-gradient(112deg, #FFE07A 0%, #FFBE7C 44%, #FF9AB8 100%)",
+          "linear-gradient(112deg, #93C5FD 0%, #3B82F6 48%, #2563EB 100%)",
       }}
     >
       <div

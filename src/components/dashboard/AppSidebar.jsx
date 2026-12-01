@@ -61,7 +61,7 @@ export default function AppSidebar({ open, onClose }) {
         )}
       >
         <div className="flex items-center gap-2.5 px-5 pb-4 pt-5">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-tangerine text-white shadow-[0_8px_18px_-10px_rgba(255,107,53,0.9)]">
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-tangerine text-white shadow-[0_8px_18px_-10px_rgba(37,99,235,0.9)]">
             <Radar className="h-[18px] w-[18px]" strokeWidth={2.4} />
           </span>
           <span className="font-display text-[17px] font-extrabold tracking-tight text-brand-ink">

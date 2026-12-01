@@ -12,7 +12,7 @@ export default function AppShell({ children, search, onSearch }) {
         className="pointer-events-none fixed inset-0 -z-10"
         style={{
           backgroundImage:
-            "radial-gradient(55% 40% at 12% -4%, #FFE9B8 0%, rgba(255,233,184,0) 62%), radial-gradient(45% 34% at 92% 0%, #FFD9E2 0%, rgba(255,217,226,0) 60%), radial-gradient(40% 30% at 70% 96%, #DFF5EC 0%, rgba(223,245,236,0) 60%)",
+            "radial-gradient(55% 40% at 12% -4%, #BFDBFE 0%, rgba(191,219,254,0) 62%), radial-gradient(45% 34% at 92% 0%, #DBEAFE 0%, rgba(219,234,254,0) 60%), radial-gradient(40% 30% at 70% 96%, #E0F2FE 0%, rgba(224,242,254,0) 60%)",
         }}
       />
 

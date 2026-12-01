@@ -4,43 +4,43 @@
 
 @layer base {
   :root {
-    --background: 37 47% 96%;
-    --foreground: 24 22% 10%;
+    --background: 210 60% 97%;
+    --foreground: 224 47% 11%;
     --card: 0 0% 100%;
-    --card-foreground: 24 22% 10%;
+    --card-foreground: 224 47% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: 24 22% 10%;
-    --primary: 16 100% 60%;
+    --popover-foreground: 224 47% 11%;
+    --primary: 221 83% 53%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 158 46% 94%;
-    --secondary-foreground: 172 55% 18%;
-    --muted: 36 34% 94%;
-    --muted-foreground: 27 12% 42%;
-    --accent: 46 100% 74%;
-    --accent-foreground: 24 40% 12%;
+    --secondary: 214 95% 93%;
+    --secondary-foreground: 221 83% 28%;
+    --muted: 214 60% 95%;
+    --muted-foreground: 224 16% 42%;
+    --accent: 199 89% 90%;
+    --accent-foreground: 221 83% 25%;
     --destructive: 350 84% 55%;
     --destructive-foreground: 0 0% 100%;
-    --border: 34 30% 89%;
-    --input: 34 30% 89%;
-    --ring: 16 100% 60%;
-    --chart-1: 172 74% 36%;
-    --chart-2: 16 100% 60%;
-    --chart-3: 46 100% 60%;
-    --chart-4: 262 80% 70%;
-    --chart-5: 200 90% 60%;
+    --border: 214 40% 90%;
+    --input: 214 40% 90%;
+    --ring: 221 83% 53%;
+    --chart-1: 221 83% 53%;
+    --chart-2: 199 89% 48%;
+    --chart-3: 187 85% 48%;
+    --chart-4: 239 84% 67%;
+    --chart-5: 173 80% 40%;
     --radius: 0.9rem;
     --font-heading: "Bricolage Grotesque", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
     --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
     --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 24 22% 10%;
-    --sidebar-primary: 16 100% 60%;
+    --sidebar-foreground: 224 47% 11%;
+    --sidebar-primary: 221 83% 53%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 34 70% 96%;
-    --sidebar-accent-foreground: 24 22% 10%;
-    --sidebar-border: 34 30% 91%;
-    --sidebar-ring: 16 100% 60%;
+    --sidebar-accent: 214 60% 95%;
+    --sidebar-accent-foreground: 224 47% 11%;
+    --sidebar-border: 214 40% 91%;
+    --sidebar-ring: 221 83% 53%;
   }
 }
 
@@ -55,8 +55,8 @@
   }
 
   ::selection {
-    background: #ffe066;
-    color: #1e1712;
+    background: #bae6fd;
+    color: #0b1b3b;
   }
 }
 
@@ -65,7 +65,7 @@
     border-radius: 1.35rem;
     border: 1px solid hsl(var(--border));
     background: #ffffff;
-    box-shadow: 0 1px 2px rgba(46, 32, 18, 0.04), 0 24px 48px -38px rgba(46, 32, 18, 0.5);
+    box-shadow: 0 1px 2px rgba(11, 27, 59, 0.04), 0 24px 48px -38px rgba(11, 27, 59, 0.5);
   }
 
   .eyebrow {
