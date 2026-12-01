@@ -79,22 +79,19 @@ export default function AppSidebar({ open, onClose }) {
       >
         <div className={cn("flex items-center px-3 pb-4 pt-5", expanded ? "" : "justify-center")}>
           {expanded ? (
-            <div className="flex items-center gap-2.5">
-              <img
-                src="https://media.base44.com/images/public/6b0e5fbf28924157bd6f576e/8d00c1aae7663322c25257044e819e4d_generated_image.png"
-                alt="octopus reach"
-                className="h-9 w-9 shrink-0 rounded-xl object-contain"
-              />
-              <span className="font-heading text-[17px] font-bold lowercase tracking-tight text-foreground">
-                octopus <span className="text-primary">reach</span>
-              </span>
-            </div>
-          ) : (
             <img
-              src="https://media.base44.com/images/public/6b0e5fbf28924157bd6f576e/8d00c1aae7663322c25257044e819e4d_generated_image.png"
-              alt="octopus reach"
-              className="h-9 w-9 shrink-0 rounded-xl object-contain"
+              src="https://base44.app/api/apps/6b0e5fbf28924157bd6f576e/files/mp/public/6b0e5fbf28924157bd6f576e/39076e4f8c0e1b8887ab14a2c2b3b9e2_OctopusLogo.png"
+              alt="Octopus Suites"
+              className="h-10 w-auto max-w-[200px] rounded-xl object-contain"
             />
+          ) : (
+            <span className="grid h-9 w-9 shrink-0 overflow-hidden rounded-xl">
+              <img
+                src="https://base44.app/api/apps/6b0e5fbf28924157bd6f576e/files/mp/public/6b0e5fbf28924157bd6f576e/39076e4f8c0e1b8887ab14a2c2b3b9e2_OctopusLogo.png"
+                alt="Octopus Suites"
+                className="h-full w-full object-cover object-left"
+              />
+            </span>
           )}
         </div>
 
