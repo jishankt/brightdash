@@ -34,11 +34,16 @@ export default function TopBar({ title, onMenu }) {
           <Menu className="h-4 w-4" />
         </button>
 
-        <img
-          src="https://base44.app/api/apps/6b0e5fbf28924157bd6f576e/files/mp/public/6b0e5fbf28924157bd6f576e/8772c9ce19f7a61cac8908f21fcfe50c_octopus-suites-logo.png"
-          alt="Octopus Suites"
-          className="h-8 w-auto max-w-[160px] object-contain"
-        />
+        <div className="flex items-center gap-2">
+          <img
+            src="https://media.base44.com/images/public/6b0e5fbf28924157bd6f576e/8d00c1aae7663322c25257044e819e4d_generated_image.png"
+            alt="octopus reach"
+            className="h-7 w-7 rounded-lg object-contain"
+          />
+          <span className="font-heading text-[15px] font-bold lowercase tracking-tight text-foreground">
+            octopus <span className="text-primary">reach</span>
+          </span>
+        </div>
 
         <div className="hidden items-center gap-2 text-[13px] sm:flex">
           <span className="text-muted-foreground">Workspace</span>

@@ -1,4 +1,3 @@
-import { useState } from "react";
 import {
   CalendarClock,
   ChevronDown,
@@ -59,8 +58,7 @@ const NAV = [
 export default function AppSidebar({ open, onClose }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const [hovered, setHovered] = useState(false);
-  const expanded = hovered || open;
+  const expanded = open;
 
   return (
     <>
@@ -73,8 +71,6 @@ export default function AppSidebar({ open, onClose }) {
         )}
       />
       <aside
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
         className={cn(
           "fixed inset-y-0 left-0 z-50 flex w-[272px] flex-col overflow-hidden border-r border-border bg-sidebar/95 backdrop-blur-xl transition-[width,transform] duration-300 ease-out lg:translate-x-0",
           open ? "translate-x-0" : "-translate-x-full",
@@ -83,19 +79,22 @@ export default function AppSidebar({ open, onClose }) {
       >
         <div className={cn("flex items-center px-3 pb-4 pt-5", expanded ? "" : "justify-center")}>
           {expanded ? (
-            <img
-              src="https://base44.app/api/apps/6b0e5fbf28924157bd6f576e/files/mp/public/6b0e5fbf28924157bd6f576e/8772c9ce19f7a61cac8908f21fcfe50c_octopus-suites-logo.png"
-              alt="Octopus Suites"
-              className="h-9 w-auto max-w-[180px] object-contain"
-            />
-          ) : (
-            <span className="grid h-9 w-9 shrink-0 overflow-hidden rounded-xl">
+            <div className="flex items-center gap-2.5">
               <img
-                src="https://base44.app/api/apps/6b0e5fbf28924157bd6f576e/files/mp/public/6b0e5fbf28924157bd6f576e/8772c9ce19f7a61cac8908f21fcfe50c_octopus-suites-logo.png"
-                alt="Octopus Suites"
-                className="h-full w-full object-cover"
+                src="https://media.base44.com/images/public/6b0e5fbf28924157bd6f576e/8d00c1aae7663322c25257044e819e4d_generated_image.png"
+                alt="octopus reach"
+                className="h-9 w-9 shrink-0 rounded-xl object-contain"
               />
-            </span>
+              <span className="font-heading text-[17px] font-bold lowercase tracking-tight text-foreground">
+                octopus <span className="text-primary">reach</span>
+              </span>
+            </div>
+          ) : (
+            <img
+              src="https://media.base44.com/images/public/6b0e5fbf28924157bd6f576e/8d00c1aae7663322c25257044e819e4d_generated_image.png"
+              alt="octopus reach"
+              className="h-9 w-9 shrink-0 rounded-xl object-contain"
+            />
           )}
         </div>
 
