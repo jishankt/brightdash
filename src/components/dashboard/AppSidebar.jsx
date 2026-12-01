@@ -33,13 +33,13 @@ const NAV = [
   },
   {
     group: "Platforms",
-    items: [{ label: "Platform dashboards", icon: Globe, badge: "6" }],
+    items: [{ label: "Platform dashboards", icon: Globe, to: "/platform-dashboards", badge: "6" }],
   },
   {
     group: "Analytics",
     items: [
-      { label: "Analytics & insights", icon: TrendingUp },
-      { label: "Engagement inbox", icon: Inbox, badge: "1" },
+      { label: "Analytics & insights", icon: TrendingUp, to: "/analytics" },
+      { label: "Engagement inbox", icon: Inbox, to: "/engagement-inbox", badge: "1" },
       { label: "Published history", icon: History },
     ],
   },
