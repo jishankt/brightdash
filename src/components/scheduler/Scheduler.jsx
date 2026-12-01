@@ -1,163 +1,165 @@
 import { useState } from "react";
-import { Plus, Search, Download, Upload, CalendarX, Clock } from "lucide-react";
+import { Plus, ChevronLeft, ChevronRight, Check, Clock, Sparkles, Image as ImageIcon, Layers, Video } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
-import { schedulerQueues, cadence } from "@/lib/dashboardData";
 
-function CadenceChart() {
-  const max = Math.max(...cadence.map((d) => d.value));
+const DAYS = [
+  { d: "Mon", n: 23 },
+  { d: "Tue", n: 24 },
+  { d: "Wed", n: 25 },
+  { d: "Thu", n: 26 },
+  { d: "Fri", n: 27 },
+  { d: "Sat", n: 28 },
+  { d: "Sun", n: 29 },
+];
+const TIMES = ["9 AM", "12 PM", "3 PM", "6 PM"];
+const TODAY = 26;
+
+const P = {
+  instagram: { mark: "IG", color: "#E1306C" },
+  linkedin: { mark: "in", color: "#0A66C2" },
+  facebook: { mark: "f", color: "#1877F2" },
+  pinterest: { mark: "P", color: "#E60023" },
+  youtube: { mark: "YT", color: "#FF0033" },
+};
+
+const TYPE_ICON = { IMAGE: ImageIcon, CAROUSEL: Layers, VIDEO: Video };
+
+const POSTS = [
+  { day: 0, time: "9 AM", type: "IMAGE", title: "Monday motivation kickoff", platforms: ["instagram", "linkedin"], status: "scheduled" },
+  { day: 0, time: "3 PM", type: "VIDEO", title: "Behind-the-scenes reel", platforms: ["instagram", "facebook"], status: "scheduled" },
+  { day: 1, time: "12 PM", type: "CAROUSEL", title: "5 automation tips", platforms: ["linkedin", "facebook"], status: "scheduled" },
+  { day: 1, time: "6 PM", type: "IMAGE", title: "Customer story spotlight", platforms: ["pinterest", "instagram"], status: "scheduled" },
+  { day: 2, time: "9 AM", type: "IMAGE", title: "Midweek check-in", platforms: ["linkedin"], status: "pending" },
+  { day: 2, time: "3 PM", type: "VIDEO", title: "Product demo short", platforms: ["instagram", "linkedin", "facebook"], status: "scheduled" },
+  { day: 3, time: "12 PM", type: "CAROUSEL", title: "Founder lessons carousel", platforms: ["linkedin", "pinterest"], status: "scheduled" },
+  { day: 3, time: "3 PM", type: "IMAGE", title: "Next slot preview", platforms: ["instagram", "linkedin", "facebook"], status: "scheduled" },
+  { day: 4, time: "9 AM", type: "IMAGE", title: "Friday roundup", platforms: ["instagram", "facebook"], status: "pending" },
+  { day: 4, time: "3 PM", type: "VIDEO", title: "Weekend prep tips", platforms: ["pinterest"], status: "scheduled" },
+  { day: 5, time: "12 PM", type: "CAROUSEL", title: "Community highlights", platforms: ["instagram"], status: "pending" },
+  { day: 6, time: "6 PM", type: "IMAGE", title: "Sunday reflection", platforms: ["linkedin"], status: "scheduled" },
+];
+
+const STYLE = {
+  scheduled: { wrap: "bg-[#F3E5F5]", icon: Check, color: "text-brand-violet" },
+  published: { wrap: "bg-[#E8F5E9]", icon: Check, color: "text-brand-green" },
+  pending: { wrap: "bg-white", icon: Clock, color: "text-amber-500" },
+};
+
+function PostCard({ p }) {
+  const s = STYLE[p.status];
+  const Icon = TYPE_ICON[p.type];
   return (
-    <div className="flex h-40 items-end justify-between gap-2 pt-2">
-      {cadence.map((d, i) => (
-        <div key={i} className="flex flex-1 flex-col items-center gap-2">
-          <div className="flex w-full flex-1 items-end">
-            <div
-              className="w-full rounded-t-lg bg-gradient-to-t from-brand-violet/30 to-brand-violet transition-all"
-              style={{ height: `${(d.value / max) * 100}%` }}
-            />
-          </div>
-          <span className="text-[11px] font-semibold text-muted-foreground">{d.label}</span>
-        </div>
-      ))}
+    <div className={cn("rounded-xl border border-border/60 p-2.5 shadow-sm", s.wrap)}>
+      <div className="flex items-center justify-between">
+        <span className="text-[10.5px] font-bold text-muted-foreground">{p.time}</span>
+        <s.icon className={cn("h-3.5 w-3.5", s.color)} />
+      </div>
+      <div className="mt-1.5 flex items-center gap-1.5">
+        <Icon className="h-3.5 w-3.5 text-muted-foreground" />
+        <span className="text-[10px] font-bold uppercase tracking-wide text-muted-foreground">{p.type}</span>
+      </div>
+      <p className="mt-1 line-clamp-2 text-[12px] font-semibold leading-snug text-brand-ink">{p.title}</p>
+      <div className="mt-1.5 flex gap-1">
+        {p.platforms.map((pl) => (
+          <span key={pl} className="grid h-4 w-4 place-items-center rounded-[4px] text-[8px] font-bold text-white" style={{ background: P[pl].color }}>{P[pl].mark}</span>
+        ))}
+      </div>
     </div>
   );
 }
 
-const VIEWS = ["Queue", "Table", "Calendar"];
-
 export default function Scheduler() {
-  const [view, setView] = useState("Queue");
-  const [range, setRange] = useState("7D");
+  const [view, setView] = useState("Week");
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-display text-[26px] font-extrabold tracking-tight text-brand-ink sm:text-[30px]">
-            A little planning. A lot of presence.
-          </h1>
-          <p className="mt-1 text-[13px] text-muted-foreground">0 posts scheduled · All times in UTC</p>
+          <p className="eyebrow text-brand-violet">Plan with purpose</p>
+          <h1 className="font-display text-[28px] font-extrabold tracking-tight text-brand-ink sm:text-[32px]">Make space for what's next.</h1>
+          <p className="mt-1 text-[13.5px] text-muted-foreground">Your whole content rhythm, in one clear view.</p>
         </div>
-        <button
-          onClick={() => toast("The composer is next up.")}
-          className="inline-flex items-center gap-1.5 rounded-full bg-brand-violet px-4 py-2.5 text-[12.5px] font-bold text-white"
-        >
-          <Plus className="h-3.5 w-3.5" /> Create post
+        <button onClick={() => toast("The composer is next up.")} className="inline-flex items-center gap-1.5 rounded-full bg-brand-violet px-4 py-2.5 text-[13px] font-bold text-white">
+          <Plus className="h-4 w-4" /> Create post
         </button>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2">
-        <section className="surface p-5">
-          <div className="flex items-center justify-between">
-            <h2 className="font-display text-[16px] font-extrabold tracking-tight text-brand-ink">Multi-channel queue</h2>
-            <div className="flex gap-1 rounded-full bg-muted p-1">
-              {["All", "Week", "Month"].map((r) => (
-                <button key={r} className="rounded-full px-2.5 py-1 text-[11.5px] font-semibold text-brand-ink/60 hover:text-brand-ink">
-                  {r}
-                </button>
+      <div className="surface overflow-hidden">
+        <div className="flex flex-wrap items-center gap-3 border-b border-border p-4">
+          <div className="flex items-center gap-2">
+            <button className="grid h-8 w-8 place-items-center rounded-lg border border-border text-muted-foreground hover:bg-muted"><ChevronLeft className="h-4 w-4" /></button>
+            <button className="grid h-8 w-8 place-items-center rounded-lg border border-border text-muted-foreground hover:bg-muted"><ChevronRight className="h-4 w-4" /></button>
+            <span className="text-[14px] font-bold text-brand-ink">November 23 – 29, 2026</span>
+            <button className="rounded-full border border-border bg-white px-3 py-1.5 text-[12px] font-semibold text-brand-ink hover:bg-muted">Today</button>
+          </div>
+          <div className="ml-auto flex flex-wrap items-center gap-2">
+            <button className="inline-flex items-center gap-1 rounded-full border border-border bg-white px-3 py-1.5 text-[12px] font-semibold text-brand-ink hover:bg-muted">All channels <ChevronRight className="h-3.5 w-3.5 rotate-90 text-muted-foreground" /></button>
+            <button className="inline-flex items-center gap-1 rounded-full border border-border bg-white px-3 py-1.5 text-[12px] font-semibold text-brand-ink hover:bg-muted">Status <ChevronRight className="h-3.5 w-3.5 rotate-90 text-muted-foreground" /></button>
+            <div className="flex rounded-full bg-muted p-1">
+              {["Month", "Week", "List"].map((v) => (
+                <button key={v} onClick={() => setView(v)} className={cn("rounded-full px-3 py-1 text-[12px] font-semibold transition-colors", view === v ? "bg-brand-violet text-white" : "text-brand-ink/60 hover:text-brand-ink")}>{v}</button>
               ))}
             </div>
           </div>
-          <div className="mt-4 flex items-center gap-5">
-            <div className="relative grid h-24 w-24 place-items-center">
-              <svg viewBox="0 0 100 100" className="h-24 w-24 -rotate-90">
-                <circle cx="50" cy="50" r="42" fill="none" stroke="#EFEAF7" strokeWidth="10" />
-                <circle cx="50" cy="50" r="42" fill="none" stroke="#10B981" strokeWidth="10" strokeLinecap="round" strokeDasharray="264" strokeDashoffset="264" />
-              </svg>
-              <div className="absolute text-center">
-                <p className="font-display text-[22px] font-extrabold leading-none text-brand-ink">0</p>
-                <p className="text-[10px] font-semibold text-muted-foreground">Active</p>
-              </div>
-            </div>
-            <ul className="flex-1 space-y-2">
-              {schedulerQueues.map((q) => (
-                <li key={q.key} className="flex items-center gap-2.5 text-[12.5px]">
-                  <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: q.color }} />
-                  <span className="font-semibold text-brand-ink">{q.name}</span>
-                  <span className="ml-auto text-muted-foreground">{q.count} posts</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        </div>
 
-        <section className="surface p-5">
-          <div className="flex items-center justify-between">
-            <div>
-              <h2 className="font-display text-[16px] font-extrabold tracking-tight text-brand-ink">Publishing cadence</h2>
-              <p className="text-[12px] text-muted-foreground">Automated publishing frequency</p>
-            </div>
-            <div className="flex gap-1 rounded-full bg-muted p-1">
-              {["7D", "14D", "30D"].map((r) => (
-                <button
-                  key={r}
-                  onClick={() => setRange(r)}
-                  className={cn("rounded-full px-2.5 py-1 text-[11.5px] font-semibold", range === r ? "bg-brand-violet text-white" : "text-brand-ink/60")}
-                >
-                  {r}
-                </button>
+        <div className="overflow-x-auto">
+          <div className="min-w-[860px]">
+            <div className="grid grid-cols-[70px_repeat(7,minmax(0,1fr))] border-b border-border bg-muted/30">
+              <div />
+              {DAYS.map((d) => (
+                <div key={d.n} className="border-l border-border px-3 py-3 text-center">
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{d.d}</p>
+                  <span className={cn("mt-1 inline-grid h-8 w-8 place-items-center rounded-full text-[14px] font-bold", d.n === TODAY ? "bg-brand-violet text-white" : "text-brand-ink")}>{d.n}</span>
+                </div>
               ))}
             </div>
+
+            {TIMES.map((t) => (
+              <div key={t} className="grid grid-cols-[70px_repeat(7,minmax(0,1fr))] border-b border-border last:border-0">
+                <div className="px-3 py-3 text-[12px] font-semibold text-muted-foreground">{t}</div>
+                {DAYS.map((d, di) => (
+                  <div key={d.n} className="min-h-[110px] border-l border-border p-2">
+                    <div className="space-y-2">
+                      {POSTS.filter((p) => p.day === di && p.time === t).map((p, i) => (
+                        <PostCard key={i} p={p} />
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ))}
           </div>
-          <div className="mt-4">
-            <CadenceChart />
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border p-4">
+          <div className="flex items-center gap-4 text-[12px]">
+            <span className="flex items-center gap-1.5 text-muted-foreground"><span className="h-2.5 w-2.5 rounded-full bg-brand-violet" /> Scheduled</span>
+            <span className="flex items-center gap-1.5 text-muted-foreground"><span className="h-2.5 w-2.5 rounded-full bg-brand-green" /> Published</span>
           </div>
-        </section>
+          <span className="text-[12px] text-muted-foreground">All times in IST (UTC +05:30)</span>
+        </div>
       </div>
 
-      <section className="surface p-5">
-        <div className="flex flex-wrap items-center gap-2">
-          <input type="date" className="field max-w-[170px]" />
-          <span className="text-muted-foreground">→</span>
-          <input type="date" className="field max-w-[170px]" />
-          <div className="relative min-w-[180px] flex-1">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            <input placeholder="Search scheduled posts..." className="h-9 w-full rounded-full border border-border bg-white pl-9 pr-3 text-[12.5px] outline-none placeholder:text-muted-foreground/80 focus:border-brand-violet/50 focus:ring-4 focus:ring-brand-violet/10" />
-          </div>
-          <select className="h-9 rounded-full border border-border bg-white px-3 text-[12px] font-semibold text-brand-ink outline-none">
-            <option>All channels</option>
-            <option>Instagram</option>
-            <option>LinkedIn</option>
-          </select>
-          <button onClick={() => toast("Export is next up.")} className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-3 py-1.5 text-[12px] font-semibold text-brand-ink hover:bg-muted/60">
-            <Download className="h-3.5 w-3.5" /> Export
-          </button>
-          <button onClick={() => toast("CSV upload is next up.")} className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-3 py-1.5 text-[12px] font-semibold text-brand-ink hover:bg-muted/60">
-            <Upload className="h-3.5 w-3.5" /> Bulk CSV
-          </button>
+      <div className="grid gap-4 md:grid-cols-3">
+        <div className="surface p-5">
+          <p className="font-display text-[32px] font-extrabold leading-none text-brand-ink">12</p>
+          <p className="mt-2 text-[13px] font-semibold text-brand-ink">posts in your queue</p>
+          <p className="text-[12px] text-muted-foreground">A consistent presence, without the rush.</p>
         </div>
-
-        <div className="mt-4 flex items-center gap-2 border-b border-border pb-3">
-          {VIEWS.map((v) => (
-            <button
-              key={v}
-              onClick={() => setView(v)}
-              className={cn(
-                "rounded-full px-3 py-1.5 text-[12.5px] font-semibold transition-colors",
-                view === v ? "bg-brand-violetSoft text-brand-violet" : "text-brand-ink/60 hover:bg-muted/60"
-              )}
-            >
-              {v}
-            </button>
-          ))}
+        <div className="surface p-5">
+          <p className="font-display text-[32px] font-extrabold leading-none text-brand-ink">4:30 PM</p>
+          <p className="mt-2 text-[13px] font-semibold text-brand-ink">your next publishing slot</p>
+          <p className="text-[12px] text-muted-foreground">Today · Instagram, LinkedIn & Facebook</p>
         </div>
-
-        <div className="mt-6 flex flex-col items-center justify-center py-10 text-center">
-          <span className="grid h-16 w-16 place-items-center rounded-full bg-brand-violetSoft text-brand-violet">
-            <CalendarX className="h-7 w-7" />
-          </span>
-          <p className="mt-4 text-[14px] font-bold text-brand-ink">Your publishing queue is currently clear</p>
-          <p className="mt-1 max-w-sm text-[12.5px] text-muted-foreground">
-            Queue posts into automated daily slots to maintain continuous organic reach.
-          </p>
-          <button
-            onClick={() => toast("The composer is next up.")}
-            className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-brand-violet px-4 py-2.5 text-[12.5px] font-bold text-white"
-          >
-            <Clock className="h-3.5 w-3.5" /> Queue post at 09:00 AM
-          </button>
+        <div className="rounded-2xl border border-brand-violet/20 bg-brand-violetSoft/60 p-5">
+          <Sparkles className="h-5 w-5 text-brand-violet" />
+          <p className="mt-2 text-[14px] font-bold text-brand-ink">Keep your momentum</p>
+          <p className="text-[12px] text-muted-foreground">A little inspiration goes a long way.</p>
+          <button onClick={() => toast("Autopilot is next up.")} className="mt-3 text-[12.5px] font-bold text-brand-violet hover:underline">Generate ideas with AI Autopilot →</button>
         </div>
-      </section>
+      </div>
     </div>
   );
 }

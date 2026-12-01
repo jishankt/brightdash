@@ -5,7 +5,7 @@ import Scheduler from "@/components/scheduler/Scheduler";
 export const Route = createFileRoute("/scheduler")({
   head: () => ({
     meta: [
-      { title: "Scheduler & queue · octopus reach" },
+      { title: "Content calendar · octopus reach" },
       { name: "description", content: "Plan your publishing cadence and queue posts into automated daily slots." },
     ],
   }),
@@ -14,7 +14,7 @@ export const Route = createFileRoute("/scheduler")({
 
 function SchedulerPage() {
   return (
-    <AppShell title="Scheduler & queue">
+    <AppShell title="Content calendar">
       <Scheduler />
     </AppShell>
   );

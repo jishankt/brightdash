@@ -29,7 +29,7 @@ const NAV = [
       { label: "Overview", icon: LayoutDashboard, to: "/overview" },
       { label: "Studio composer", icon: PenLine, to: "/studio-composer" },
       { label: "Post management", icon: Layers, to: "/post-management", badge: "394" },
-      { label: "Scheduler & queue", icon: CalendarClock, to: "/scheduler" },
+      { label: "Content calendar", icon: CalendarClock, to: "/scheduler" },
       { label: "AI autopilot", icon: Sparkles, to: "/ai-autopilot" },
       { label: "Flow automations", icon: Workflow, to: "/flow-automations" },
     ],
