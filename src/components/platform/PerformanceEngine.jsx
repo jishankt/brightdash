@@ -27,7 +27,7 @@ import {
 
 const RANGES = ["Hourly", "Daily", "Weekly", "Monthly", "Yearly"];
 
-const INDIGO = "#4f46e5";
+const GREEN = "#10b981";
 const BLUE = "#3b82f6";
 
 function ChartTooltip({ active, payload, label }) {
@@ -84,7 +84,7 @@ export default function PerformanceEngine({ trajectoryLabels = trajectoryLabelsD
                 "rounded-lg px-3.5 py-1.5 text-[12px] font-semibold transition-colors",
                 range === r ? "text-white" : "text-slate-500 hover:text-slate-900"
               )}
-              style={range === r ? { background: INDIGO } : undefined}
+              style={range === r ? { background: GREEN } : undefined}
             >
               {r}
             </button>
@@ -217,7 +217,7 @@ export default function PerformanceEngine({ trajectoryLabels = trajectoryLabelsD
                     <span className="font-bold text-slate-900">{s.value.toLocaleString()}</span>
                   </div>
                   <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
-                    <div className="h-full rounded-full" style={{ width: `${pct}%`, background: INDIGO }} />
+                    <div className="h-full rounded-full" style={{ width: `${pct}%`, background: GREEN }} />
                   </div>
                 </div>
               );
