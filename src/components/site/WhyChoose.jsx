@@ -17,7 +17,7 @@ const COLS = [
 
 export default function WhyChoose() {
   return (
-    <section id="customers" className="bg-white py-20">
+    <section id="customers" className="bg-white py-28">
       <div className="mx-auto max-w-[1080px] px-5 text-center sm:px-8">
         <p className="text-[12px] font-bold uppercase tracking-[0.16em]" style={{ color: GREEN }}>
           Why Octopus Reach
@@ -60,7 +60,7 @@ export default function WhyChoose() {
           </div>
         </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-3">
+        <div className="mt-14 grid gap-8 sm:grid-cols-3">
           {PILLARS.map((p) => (
             <div key={p.t} className="rounded-2xl bg-white p-6 text-left shadow-sm" style={{ border: "1px solid #E2E8F0" }}>
               <span className="grid h-11 w-11 place-items-center rounded-xl" style={{ background: "#F1F5F9" }}>

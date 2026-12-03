@@ -6,9 +6,9 @@ const GREEN = "#00C853";
 
 export default function FinalCTA() {
   return (
-    <section className="bg-white px-5 pb-24 sm:px-8">
+    <section className="bg-white px-5 pb-28 sm:px-8">
       <div
-        className="mx-auto max-w-[1080px] rounded-[24px] px-8 py-14 text-center sm:py-16"
+        className="mx-auto max-w-[1080px] rounded-[28px] px-10 py-20 text-center sm:py-24"
         style={{ background: NAVY }}
       >
         <h2 className="mx-auto max-w-2xl font-display text-[30px] font-extrabold leading-tight tracking-tight text-white sm:text-[40px]">

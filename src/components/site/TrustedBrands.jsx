@@ -4,7 +4,7 @@ const BRANDS = ["Vercel", "GitHub", "Oracle", "Slack", "Microsoft", "Stripe", "Y
 
 export default function TrustedBrands() {
   return (
-    <section className="bg-white py-12">
+    <section className="bg-white py-16">
       <div className="mx-auto max-w-[1080px] px-5 text-center sm:px-8">
         <p className="text-[13px] font-medium" style={{ color: SLATE }}>
           Trusted by leading creators and teams

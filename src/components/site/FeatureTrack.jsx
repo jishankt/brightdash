@@ -13,8 +13,8 @@ const STATS = [
 
 export default function FeatureTrack() {
   return (
-    <section id="features" className="bg-white py-20">
-      <div className="mx-auto grid max-w-[1080px] gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:items-center">
+    <section id="features" className="bg-white py-28">
+      <div className="mx-auto grid max-w-[1080px] gap-20 px-5 sm:px-8 lg:grid-cols-2 lg:items-center">
         <div>
           <p className="text-[12px] font-bold uppercase tracking-[0.16em]" style={{ color: GREEN }}>
             Track

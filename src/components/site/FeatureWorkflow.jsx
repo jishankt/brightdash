@@ -30,7 +30,7 @@ const GRID = [
 
 export default function FeatureWorkflow() {
   return (
-    <section id="solutions" className="py-20" style={{ background: "#F8FAFC" }}>
+    <section id="solutions" className="py-28" style={{ background: "#F8FAFC" }}>
       <div className="mx-auto max-w-[1080px] px-5 sm:px-8">
         <p className="text-[12px] font-bold uppercase tracking-[0.16em]" style={{ color: GREEN }}>
           Workflow
@@ -45,7 +45,7 @@ export default function FeatureWorkflow() {
           From first draft to published post, Octopus Reach adapts to how your team already works.
         </p>
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-2 lg:items-center">
+        <div className="mt-12 grid gap-12 lg:grid-cols-2 lg:items-center">
           <div
             className="rounded-2xl bg-white p-5 shadow-[0_30px_70px_-40px_rgba(10,19,48,0.35)]"
             style={{ border: "1px solid #E2E8F0" }}
