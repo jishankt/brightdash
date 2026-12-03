@@ -88,7 +88,7 @@ export default function AiAutopilot() {
   };
 
   return (
-    <div className="mx-auto max-w-3xl px-1 pb-20">
+    <div className="mx-auto w-full max-w-6xl px-2 pb-24">
       {/* AI studio hero */}
       <div className="rise relative flex flex-col items-center pt-12 text-center">
         <div
