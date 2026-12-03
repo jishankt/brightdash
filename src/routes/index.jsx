@@ -1,18 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
 import SiteChrome from "@/components/site/SiteChrome";
-import LandingHero from "@/components/site/LandingHero";
-import FeatureGrid from "@/components/site/FeatureGrid";
-import StatsShowcase from "@/components/site/StatsShowcase";
-import Testimonials from "@/components/site/Testimonials";
-import BlogInsights from "@/components/site/BlogInsights";
-import NewsletterCTA from "@/components/site/NewsletterCTA";
-import SelfHosted from "@/components/site/SelfHosted";
+import FlyntHero from "@/components/site/FlyntHero";
+import TrustedBrands from "@/components/site/TrustedBrands";
+import FeatureTrack from "@/components/site/FeatureTrack";
+import FeatureWorkflow from "@/components/site/FeatureWorkflow";
+import WhyChoose from "@/components/site/WhyChoose";
+import FinalCTA from "@/components/site/FinalCTA";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "octopus reach — Write once. Show up everywhere." },
-      { name: "description", content: "Write once. Publish to LinkedIn, Instagram, Facebook, YouTube and Pinterest on autopilot. Self-hosted, private, API-native." },
+      {
+        name: "description",
+        content:
+          "Plan content, collaborate seamlessly, and publish across every channel in one calm, private workspace built for modern teams.",
+      },
     ],
   }),
   component: LandingPage,
@@ -21,13 +24,12 @@ export const Route = createFileRoute("/")({
 function LandingPage() {
   return (
     <SiteChrome>
-      <LandingHero />
-      <FeatureGrid />
-      <StatsShowcase />
-      <Testimonials />
-      <BlogInsights />
-      <NewsletterCTA />
-      <SelfHosted />
+      <FlyntHero />
+      <TrustedBrands />
+      <FeatureTrack />
+      <FeatureWorkflow />
+      <WhyChoose />
+      <FinalCTA />
     </SiteChrome>
   );
 }
