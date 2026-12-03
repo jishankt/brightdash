@@ -105,20 +105,21 @@ export default function AiAutopilot() {
             className="breathe absolute -inset-5 -z-10 rounded-full opacity-80 blur-2xl"
             style={{ background: "radial-gradient(closest-side, rgba(16,185,129,0.4), rgba(16,185,129,0))" }}
           />
+          <span aria-hidden="true" className="absolute -inset-3 rounded-full border border-dashed border-brand-violet/30" />
           <div className="relative grid h-[4.5rem] w-[4.5rem] place-items-center rounded-[1.75rem] bg-gradient-to-br from-brand-violet via-brand-lagoon to-brand-indigo text-white shadow-[0_26px_52px_-18px_rgba(16,185,129,0.8)]">
             <span className="absolute inset-0 rounded-[1.75rem] ring-1 ring-white/30" />
             <Bot className="h-10 w-10" strokeWidth={2.1} />
           </div>
         </div>
-        <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-brand-violet/25 bg-brand-mint/50 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-brand-green">
-          <Sparkles className="h-3.5 w-3.5" /> Autonomous AI Studio
-        </div>
-        <h1 className="mt-4 font-display text-[30px] font-extrabold leading-[1.05] tracking-tight text-brand-ink sm:text-[44px]">
-          Your{" "}
+        <p className="mt-4 text-[12.5px] font-semibold uppercase tracking-[0.22em] text-brand-violet/80">
+          Welcome to Octopus Autopilot
+        </p>
+        <h1 className="mt-2 font-display text-[32px] font-extrabold leading-[1.04] tracking-tight text-brand-ink sm:text-[52px]">
+          What should we{" "}
           <span className="bg-gradient-to-r from-brand-violet via-brand-lagoon to-brand-indigo bg-clip-text text-transparent">
-            always-on
+            create
           </span>{" "}
-          content autopilot
+          today?
         </h1>
         <p className="mt-3 max-w-xl text-[15px] text-muted-foreground">
           Describe an idea and Autopilot drafts, schedules and queues it in your voice across every channel.
@@ -136,8 +137,32 @@ export default function AiAutopilot() {
         </div>
       </div>
 
+      {/* Starter cards */}
+      <div className="mt-10 grid gap-5 sm:grid-cols-3">
+        {SUGGESTIONS.map((s) => (
+          <button
+            key={s.title}
+            onClick={() => send(`Give me ideas about ${s.title.toLowerCase()}`)}
+            className="group relative flex flex-col items-start gap-2.5 overflow-hidden rounded-3xl border border-border bg-white p-5 text-left shadow-[0_18px_44px_-30px_rgba(16,185,129,0.45)] transition-all hover:-translate-y-0.5 hover:border-brand-violet/40 hover:shadow-[0_22px_46px_-30px_rgba(16,185,129,0.6)]"
+          >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-brand-violet/10 opacity-0 blur-2xl transition-opacity group-hover:opacity-100"
+            />
+            <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-brand-violetSoft to-brand-mint text-brand-violet">
+              <s.icon className="h-5 w-5" strokeWidth={2.1} />
+            </span>
+            <span className="flex w-full items-center justify-between">
+              <span className="text-[13.5px] font-bold text-brand-ink">{s.title}</span>
+              <ArrowRight className="h-4 w-4 text-brand-violet/0 transition-colors group-hover:text-brand-violet" />
+            </span>
+            <span className="text-[12px] leading-relaxed text-muted-foreground">{s.body}</span>
+          </button>
+        ))}
+      </div>
+
       {/* Composer */}
-      <div className="mt-12 rise">
+      <div className="mt-8 rise">
         <div className="relative rounded-[2rem] border border-border bg-white/90 p-3 shadow-[0_28px_70px_-34px_rgba(16,185,129,0.45)] backdrop-blur-xl transition-shadow focus-within:border-brand-violet/50 focus-within:shadow-[0_32px_80px_-32px_rgba(16,185,129,0.6)]">
           <span
             aria-hidden="true"
@@ -202,30 +227,6 @@ export default function AiAutopilot() {
           <span className="h-1.5 w-1.5 rounded-full bg-brand-green" />
           Press Enter to generate · Shift + Enter for a new line
         </div>
-      </div>
-
-      {/* Starter cards */}
-      <div className="mt-12 grid gap-5 sm:grid-cols-3">
-        {SUGGESTIONS.map((s) => (
-          <button
-            key={s.title}
-            onClick={() => send(`Give me ideas about ${s.title.toLowerCase()}`)}
-            className="group relative flex flex-col items-start gap-2.5 overflow-hidden rounded-3xl border border-border bg-white p-5 text-left shadow-[0_18px_44px_-30px_rgba(16,185,129,0.45)] transition-all hover:-translate-y-0.5 hover:border-brand-violet/40 hover:shadow-[0_22px_46px_-30px_rgba(16,185,129,0.6)]"
-          >
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-brand-violet/10 opacity-0 blur-2xl transition-opacity group-hover:opacity-100"
-            />
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-brand-violetSoft to-brand-mint text-brand-violet">
-              <s.icon className="h-5 w-5" strokeWidth={2.1} />
-            </span>
-            <span className="flex w-full items-center justify-between">
-              <span className="text-[13.5px] font-bold text-brand-ink">{s.title}</span>
-              <ArrowRight className="h-4 w-4 text-brand-violet/0 transition-colors group-hover:text-brand-violet" />
-            </span>
-            <span className="text-[12px] leading-relaxed text-muted-foreground">{s.body}</span>
-          </button>
-        ))}
       </div>
 
       {/* Recent prompts */}
