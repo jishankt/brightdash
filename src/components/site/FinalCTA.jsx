@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
-const NAVY = "#0A1330";
+const NAVY = "#1A1A1A";
+const GREEN = "#00C853";
 
 export default function FinalCTA() {
   return (
@@ -19,8 +20,8 @@ export default function FinalCTA() {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link
             to="/overview"
-            className="inline-flex items-center gap-1.5 rounded-full bg-white px-6 py-3 text-[14px] font-semibold transition-transform hover:-translate-y-0.5"
-            style={{ color: NAVY }}
+            className="inline-flex items-center gap-1.5 rounded-full px-6 py-3 text-[14px] font-bold text-white transition-transform hover:-translate-y-0.5"
+            style={{ background: GREEN }}
           >
             Start Free Trial <ArrowRight className="h-4 w-4" />
           </Link>

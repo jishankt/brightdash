@@ -1,5 +1,5 @@
-const NAVY = "#0A1330";
-const SLATE = "#64748B";
+const NAVY = "#1A1A1A";
+const SLATE = "#4A4A4A";
 const BRANDS = ["Vercel", "GitHub", "Oracle", "Slack", "Microsoft", "Stripe", "Yahoo"];
 
 export default function TrustedBrands() {

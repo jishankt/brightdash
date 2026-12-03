@@ -1,7 +1,8 @@
 import { CheckCircle2, BarChart3, ArrowUpRight } from "lucide-react";
 
-const NAVY = "#0A1330";
-const SLATE = "#64748B";
+const NAVY = "#1A1A1A";
+const SLATE = "#4A4A4A";
+const GREEN = "#00C853";
 const BULLETS = ["Content calendar", "Channel performance", "Audience insights", "Schedules & planning"];
 const BARS = [40, 65, 52, 80, 60, 72, 90];
 const STATS = [
@@ -15,7 +16,7 @@ export default function FeatureTrack() {
     <section id="features" className="bg-white py-20">
       <div className="mx-auto grid max-w-[1080px] gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:items-center">
         <div>
-          <p className="text-[12px] font-bold uppercase tracking-[0.16em]" style={{ color: NAVY }}>
+          <p className="text-[12px] font-bold uppercase tracking-[0.16em]" style={{ color: GREEN }}>
             Track
           </p>
           <h2
@@ -31,7 +32,7 @@ export default function FeatureTrack() {
             {BULLETS.map((b) => (
               <li key={b} className="flex items-center gap-3 text-[15.5px] font-semibold" style={{ color: NAVY }}>
                 <span className="grid h-6 w-6 place-items-center rounded-full" style={{ background: "#E8F7EE" }}>
-                  <CheckCircle2 className="h-4 w-4" style={{ color: "#16a34a" }} />
+                  <CheckCircle2 className="h-4 w-4" style={{ color: "#00C853" }} />
                 </span>
                 {b}
               </li>
@@ -50,7 +51,7 @@ export default function FeatureTrack() {
               </span>
               <span className="text-[14px] font-bold" style={{ color: NAVY }}>Channel performance</span>
             </div>
-            <span className="inline-flex items-center gap-1 text-[12px] font-semibold" style={{ color: "#16a34a" }}>
+            <span className="inline-flex items-center gap-1 text-[12px] font-semibold" style={{ color: "#00C853" }}>
               <ArrowUpRight className="h-3.5 w-3.5" /> +24%
             </span>
           </div>
@@ -74,7 +75,7 @@ export default function FeatureTrack() {
               <div
                 key={i}
                 className="flex-1 rounded-t-md"
-                style={{ height: `${h}%`, background: i % 2 ? "#5AA6DD" : NAVY }}
+                style={{ height: `${h}%`, background: i % 2 ? "#5AA6DD" : GREEN }}
               />
             ))}
           </div>

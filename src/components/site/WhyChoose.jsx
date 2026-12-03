@@ -1,7 +1,8 @@
 import { Eye, Zap, ShieldCheck } from "lucide-react";
 
-const NAVY = "#0A1330";
-const SLATE = "#64748B";
+const NAVY = "#1A1A1A";
+const SLATE = "#4A4A4A";
+const GREEN = "#00C853";
 const PILLARS = [
   { i: Eye, t: "Real-time visibility", d: "Watch every channel update the moment a post goes live." },
   { i: Zap, t: "AI-powered productivity", d: "Autopilot drafts, schedules and queues content in your voice." },
@@ -18,7 +19,7 @@ export default function WhyChoose() {
   return (
     <section id="customers" className="bg-white py-20">
       <div className="mx-auto max-w-[1080px] px-5 text-center sm:px-8">
-        <p className="text-[12px] font-bold uppercase tracking-[0.16em]" style={{ color: NAVY }}>
+        <p className="text-[12px] font-bold uppercase tracking-[0.16em]" style={{ color: GREEN }}>
           Why Octopus Reach
         </p>
         <h2

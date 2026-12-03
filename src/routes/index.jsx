@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import SiteChrome from "@/components/site/SiteChrome";
-import FlyntHero from "@/components/site/FlyntHero";
+import ModernHero from "@/components/site/ModernHero";
 import TrustedBrands from "@/components/site/TrustedBrands";
 import FeatureTrack from "@/components/site/FeatureTrack";
 import FeatureWorkflow from "@/components/site/FeatureWorkflow";
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/")({
 function LandingPage() {
   return (
     <SiteChrome>
-      <FlyntHero />
+      <ModernHero />
       <TrustedBrands />
       <FeatureTrack />
       <FeatureWorkflow />

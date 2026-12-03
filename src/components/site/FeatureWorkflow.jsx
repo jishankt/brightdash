@@ -10,8 +10,9 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
-const NAVY = "#0A1330";
-const SLATE = "#64748B";
+const NAVY = "#1A1A1A";
+const SLATE = "#4A4A4A";
+const GREEN = "#00C853";
 const TASKS = [
   { t: "Weekly LinkedIn drops", d: "5 posts · autopilot", p: 80 },
   { t: "Instagram reel batch", d: "3 reels · queued", p: 55 },
@@ -31,7 +32,7 @@ export default function FeatureWorkflow() {
   return (
     <section id="solutions" className="py-20" style={{ background: "#F8FAFC" }}>
       <div className="mx-auto max-w-[1080px] px-5 sm:px-8">
-        <p className="text-[12px] font-bold uppercase tracking-[0.16em]" style={{ color: NAVY }}>
+        <p className="text-[12px] font-bold uppercase tracking-[0.16em]" style={{ color: GREEN }}>
           Workflow
         </p>
         <h2
@@ -67,7 +68,7 @@ export default function FeatureWorkflow() {
               ))}
             </div>
             <div className="mt-5 flex items-center gap-2 rounded-xl p-3" style={{ background: "#E8F7EE" }}>
-              <CheckCircle2 className="h-4 w-4" style={{ color: "#16a34a" }} />
+              <CheckCircle2 className="h-4 w-4" style={{ color: "#00C853" }} />
               <span className="text-[12.5px] font-semibold" style={{ color: NAVY }}>
                 8 posts queued for this week
               </span>
