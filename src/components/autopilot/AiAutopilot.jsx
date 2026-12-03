@@ -88,9 +88,9 @@ export default function AiAutopilot() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-2 pb-24">
+    <div className="mx-auto w-full max-w-6xl px-5 pb-28">
       {/* AI studio hero */}
-      <div className="rise relative flex flex-col items-center pt-12 text-center">
+      <div className="rise relative flex flex-col items-center pt-16 text-center">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-16 left-1/2 -z-10 h-72 w-[40rem] -translate-x-1/2 opacity-80 blur-3xl"
@@ -105,22 +105,22 @@ export default function AiAutopilot() {
             className="breathe absolute -inset-5 -z-10 rounded-full opacity-80 blur-2xl"
             style={{ background: "radial-gradient(closest-side, rgba(16,185,129,0.4), rgba(16,185,129,0))" }}
           />
-          <div className="relative grid h-[4.5rem] w-[4.5rem] place-items-center rounded-[1.6rem] bg-gradient-to-br from-brand-violet via-brand-lagoon to-brand-indigo text-white shadow-[0_26px_52px_-18px_rgba(16,185,129,0.8)]">
-            <span className="absolute inset-0 rounded-[1.6rem] ring-1 ring-white/30" />
-            <Bot className="h-9 w-9" strokeWidth={2.1} />
+          <div className="relative grid h-[4.5rem] w-[4.5rem] place-items-center rounded-[1.75rem] bg-gradient-to-br from-brand-violet via-brand-lagoon to-brand-indigo text-white shadow-[0_26px_52px_-18px_rgba(16,185,129,0.8)]">
+            <span className="absolute inset-0 rounded-[1.75rem] ring-1 ring-white/30" />
+            <Bot className="h-10 w-10" strokeWidth={2.1} />
           </div>
         </div>
         <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-brand-violet/25 bg-brand-mint/50 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-brand-green">
           <Sparkles className="h-3.5 w-3.5" /> Autonomous AI Studio
         </div>
-        <h1 className="mt-4 font-display text-[30px] font-extrabold leading-[1.05] tracking-tight text-brand-ink sm:text-[40px]">
+        <h1 className="mt-4 font-display text-[30px] font-extrabold leading-[1.05] tracking-tight text-brand-ink sm:text-[44px]">
           Your{" "}
           <span className="bg-gradient-to-r from-brand-violet via-brand-lagoon to-brand-indigo bg-clip-text text-transparent">
             always-on
           </span>{" "}
           content autopilot
         </h1>
-        <p className="mt-3 max-w-lg text-[14px] text-muted-foreground">
+        <p className="mt-3 max-w-xl text-[15px] text-muted-foreground">
           Describe an idea and Autopilot drafts, schedules and queues it in your voice across every channel.
         </p>
         <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
@@ -137,8 +137,8 @@ export default function AiAutopilot() {
       </div>
 
       {/* Composer */}
-      <div className="mt-9 rise">
-        <div className="relative rounded-[1.9rem] border border-border bg-white/90 p-2.5 shadow-[0_28px_70px_-34px_rgba(16,185,129,0.45)] backdrop-blur-xl transition-shadow focus-within:border-brand-violet/50 focus-within:shadow-[0_32px_80px_-32px_rgba(16,185,129,0.6)]">
+      <div className="mt-12 rise">
+        <div className="relative rounded-[2rem] border border-border bg-white/90 p-3 shadow-[0_28px_70px_-34px_rgba(16,185,129,0.45)] backdrop-blur-xl transition-shadow focus-within:border-brand-violet/50 focus-within:shadow-[0_32px_80px_-32px_rgba(16,185,129,0.6)]">
           <span
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 -z-10 rounded-[1.9rem] opacity-60"
@@ -205,12 +205,12 @@ export default function AiAutopilot() {
       </div>
 
       {/* Starter cards */}
-      <div className="mt-8 grid gap-3 sm:grid-cols-3">
+      <div className="mt-12 grid gap-5 sm:grid-cols-3">
         {SUGGESTIONS.map((s) => (
           <button
             key={s.title}
             onClick={() => send(`Give me ideas about ${s.title.toLowerCase()}`)}
-            className="group relative flex flex-col items-start gap-2.5 overflow-hidden rounded-2xl border border-border bg-white p-4 text-left shadow-[0_14px_34px_-26px_rgba(16,185,129,0.4)] transition-all hover:-translate-y-0.5 hover:border-brand-violet/40 hover:shadow-[0_22px_46px_-30px_rgba(16,185,129,0.6)]"
+            className="group relative flex flex-col items-start gap-2.5 overflow-hidden rounded-3xl border border-border bg-white p-5 text-left shadow-[0_18px_44px_-30px_rgba(16,185,129,0.45)] transition-all hover:-translate-y-0.5 hover:border-brand-violet/40 hover:shadow-[0_22px_46px_-30px_rgba(16,185,129,0.6)]"
           >
             <span
               aria-hidden="true"
@@ -229,7 +229,7 @@ export default function AiAutopilot() {
       </div>
 
       {/* Recent prompts */}
-      <div className="mt-8">
+      <div className="mt-12">
         <div className="mb-3 flex items-center justify-between">
           <div className="flex items-center gap-2 text-brand-ink/70">
             <Clock className="h-4 w-4 text-brand-violet" />
@@ -242,7 +242,7 @@ export default function AiAutopilot() {
             <Plus className="h-3.5 w-3.5" /> New prompt
           </button>
         </div>
-        <div className="overflow-hidden rounded-2xl border border-border bg-white shadow-[0_14px_34px_-26px_rgba(16,185,129,0.3)] divide-y divide-border">
+        <div className="overflow-hidden rounded-3xl border border-border bg-white shadow-[0_14px_34px_-26px_rgba(16,185,129,0.3)] divide-y divide-border">
           {RECENT.map((r) => (
             <button
               key={r}
@@ -259,12 +259,12 @@ export default function AiAutopilot() {
         </div>
       </div>
 
-      <div className="my-10 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
+      <div className="my-14 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
 
       {/* Studio settings header */}
       <div className="flex items-center gap-3">
-        <span className="relative grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-brand-violet to-brand-indigo text-white shadow-[0_16px_30px_-14px_rgba(99,102,241,0.7)]">
-          <span className="absolute inset-0 rounded-2xl ring-1 ring-white/25" />
+        <span className="relative grid h-11 w-11 place-items-center rounded-3xl bg-gradient-to-br from-brand-violet to-brand-indigo text-white shadow-[0_16px_30px_-14px_rgba(99,102,241,0.7)]">
+          <span className="absolute inset-0 rounded-3xl ring-1 ring-white/25" />
           <SlidersHorizontal className="h-5 w-5" strokeWidth={2.1} />
         </span>
         <div>
@@ -273,9 +273,9 @@ export default function AiAutopilot() {
         </div>
       </div>
 
-      <div className="mt-5 grid gap-4 lg:grid-cols-3">
+      <div className="mt-8 grid gap-6 lg:grid-cols-3">
         {/* Configuration card */}
-        <section className="relative overflow-hidden rounded-2xl border border-border bg-white p-5 shadow-[0_18px_40px_-30px_rgba(16,185,129,0.25)]">
+        <section className="relative overflow-hidden rounded-3xl border border-border bg-white p-6 shadow-[0_30px_70px_-40px_rgba(16,185,129,0.30)]">
           <span
             aria-hidden="true"
             className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-brand-violet/10 blur-2xl"
@@ -366,7 +366,7 @@ export default function AiAutopilot() {
         </section>
 
         {/* Authoring tone */}
-        <section className="relative overflow-hidden rounded-2xl border border-border bg-white p-5 shadow-[0_18px_40px_-30px_rgba(16,185,129,0.25)] lg:col-span-2">
+        <section className="relative overflow-hidden rounded-3xl border border-border bg-white p-6 shadow-[0_30px_70px_-40px_rgba(16,185,129,0.30)] lg:col-span-2">
           <span
             aria-hidden="true"
             className="pointer-events-none absolute -left-10 -top-10 h-28 w-28 rounded-full bg-brand-indigo/10 blur-2xl"
@@ -388,7 +388,7 @@ export default function AiAutopilot() {
                   key={t.key}
                   onClick={() => setTone(t.key)}
                   className={cn(
-                    "flex items-start gap-3 rounded-2xl border p-3.5 text-left transition-colors",
+                    "flex items-start gap-3 rounded-3xl border p-3.5 text-left transition-colors",
                     active
                       ? "border-brand-violet bg-brand-violetSoft/60 ring-2 ring-brand-violet/20"
                       : "border-border bg-white hover:bg-muted/50"
@@ -438,7 +438,7 @@ export default function AiAutopilot() {
         </section>
 
         {/* Campaign builder */}
-        <section className="relative overflow-hidden rounded-2xl border border-border bg-white p-5 shadow-[0_18px_40px_-30px_rgba(16,185,129,0.25)] lg:col-span-3">
+        <section className="relative overflow-hidden rounded-3xl border border-border bg-white p-6 shadow-[0_30px_70px_-40px_rgba(16,185,129,0.30)] lg:col-span-3">
           <span
             aria-hidden="true"
             className="pointer-events-none absolute -right-12 top-0 h-32 w-32 rounded-full bg-brand-lagoon/10 blur-2xl"
@@ -497,7 +497,7 @@ export default function AiAutopilot() {
         </section>
 
         {/* Autopilot queue */}
-        <section className="relative overflow-hidden rounded-2xl border border-border bg-white p-5 shadow-[0_18px_40px_-30px_rgba(16,185,129,0.25)] lg:col-span-3">
+        <section className="relative overflow-hidden rounded-3xl border border-border bg-white p-6 shadow-[0_30px_70px_-40px_rgba(16,185,129,0.30)] lg:col-span-3">
           <span
             aria-hidden="true"
             className="pointer-events-none absolute -left-12 bottom-0 h-28 w-28 rounded-full bg-brand-violet/10 blur-2xl"
@@ -515,7 +515,7 @@ export default function AiAutopilot() {
               return (
                 <div
                   key={q.key}
-                  className="group rounded-2xl border border-border bg-white p-3.5 transition-all hover:-translate-y-0.5 hover:border-brand-violet/30 hover:shadow-[0_16px_34px_-24px_rgba(16,185,129,0.5)]"
+                  className="group rounded-3xl border border-border bg-white p-3.5 transition-all hover:-translate-y-0.5 hover:border-brand-violet/30 hover:shadow-[0_16px_34px_-24px_rgba(16,185,129,0.5)]"
                 >
                   <div className="flex items-center gap-2.5">
                     <span
