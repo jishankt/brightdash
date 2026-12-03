@@ -19,7 +19,12 @@ import {
   ArrowRight,
   Wand2,
   ChevronDown,
-  SquareSlash,
+  Brain,
+  Cpu,
+  Layers,
+  Globe,
+  SlidersHorizontal,
+  Send,
 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
@@ -29,6 +34,13 @@ const SUGGESTIONS = [
   { icon: Sparkles, title: "Clear & on-brand", body: "Drafts tuned to your niche, audience and authoring tone." },
   { icon: Gem, title: "Personalized ideas", body: "Themes and angles drawn from your content history." },
   { icon: Zap, title: "Queue in one go", body: "Generate a single post, a week, or a full month at once." },
+];
+
+const CAPABILITIES = [
+  { icon: Brain, label: "Voice-aware drafts" },
+  { icon: Globe, label: "Multi-channel" },
+  { icon: Layers, label: "Batch scheduling" },
+  { icon: Cpu, label: "On-brand AI" },
 ];
 
 const RECENT = [
@@ -77,36 +89,74 @@ export default function AiAutopilot() {
 
   return (
     <div className="mx-auto max-w-3xl px-1 pb-20">
-      {/* AI orb hero */}
-      <div className="rise flex flex-col items-center pt-10 text-center">
+      {/* AI studio hero */}
+      <div className="rise relative flex flex-col items-center pt-12 text-center">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-16 left-1/2 -z-10 h-72 w-[40rem] -translate-x-1/2 opacity-80 blur-3xl"
+          style={{
+            background:
+              "radial-gradient(closest-side, rgba(16,185,129,0.28), transparent 70%), radial-gradient(closest-side at 70% 40%, rgba(99,102,241,0.22), transparent 70%)",
+          }}
+        />
         <div className="relative">
-          <div
+          <span
             aria-hidden="true"
-            className="breathe pointer-events-none absolute -inset-6 -z-10 rounded-full opacity-70 blur-2xl"
-            style={{ background: "radial-gradient(closest-side, rgba(16,185,129,0.30), rgba(16,185,129,0))" }}
+            className="breathe absolute -inset-5 -z-10 rounded-full opacity-80 blur-2xl"
+            style={{ background: "radial-gradient(closest-side, rgba(16,185,129,0.4), rgba(16,185,129,0))" }}
           />
-          <div className="grid h-16 w-16 place-items-center rounded-[1.4rem] bg-gradient-to-br from-brand-violet via-brand-lagoon to-brand-indigo text-white shadow-[0_22px_44px_-16px_rgba(16,185,129,0.7)]">
-            <Bot className="h-8 w-8" strokeWidth={2.1} />
+          <div className="relative grid h-[4.5rem] w-[4.5rem] place-items-center rounded-[1.6rem] bg-gradient-to-br from-brand-violet via-brand-lagoon to-brand-indigo text-white shadow-[0_26px_52px_-18px_rgba(16,185,129,0.8)]">
+            <span className="absolute inset-0 rounded-[1.6rem] ring-1 ring-white/30" />
+            <Bot className="h-9 w-9" strokeWidth={2.1} />
           </div>
         </div>
-        <h1 className="mt-5 font-display text-[28px] font-extrabold tracking-tight text-brand-ink sm:text-[34px]">
-          What should we publish today?
+        <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-brand-violet/25 bg-brand-mint/50 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-brand-green">
+          <Sparkles className="h-3.5 w-3.5" /> Autonomous AI Studio
+        </div>
+        <h1 className="mt-4 font-display text-[30px] font-extrabold leading-[1.05] tracking-tight text-brand-ink sm:text-[40px]">
+          Your{" "}
+          <span className="bg-gradient-to-r from-brand-violet via-brand-lagoon to-brand-indigo bg-clip-text text-transparent">
+            always-on
+          </span>{" "}
+          content autopilot
         </h1>
-        <p className="mt-2 max-w-md text-[14px] text-muted-foreground">
+        <p className="mt-3 max-w-lg text-[14px] text-muted-foreground">
           Describe an idea and Autopilot drafts, schedules and queues it in your voice across every channel.
         </p>
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+          {CAPABILITIES.map((c) => (
+            <span
+              key={c.label}
+              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white/80 px-3 py-1.5 text-[12px] font-semibold text-brand-ink/75 shadow-sm backdrop-blur"
+            >
+              <c.icon className="h-3.5 w-3.5 text-brand-violet" />
+              {c.label}
+            </span>
+          ))}
+        </div>
       </div>
 
       {/* Composer */}
-      <div className="mt-8 rise">
-        <div className="rounded-[1.75rem] border border-border bg-white p-2.5 shadow-[0_24px_60px_-32px_rgba(16,185,129,0.35)] transition-shadow focus-within:border-brand-violet/50 focus-within:shadow-[0_28px_70px_-30px_rgba(16,185,129,0.55)]">
+      <div className="mt-9 rise">
+        <div className="relative rounded-[1.9rem] border border-border bg-white/90 p-2.5 shadow-[0_28px_70px_-34px_rgba(16,185,129,0.45)] backdrop-blur-xl transition-shadow focus-within:border-brand-violet/50 focus-within:shadow-[0_32px_80px_-32px_rgba(16,185,129,0.6)]">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 rounded-[1.9rem] opacity-60"
+            style={{
+              background:
+                "linear-gradient(135deg, rgba(16,185,129,0.06), rgba(99,102,241,0.06) 60%, transparent)",
+            }}
+          />
           <div className="flex items-center gap-2 px-2 pb-1.5 pt-1">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-mint/60 px-2.5 py-1 text-[12px] font-bold text-brand-green">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-brand-violet to-brand-lagoon px-3 py-1 text-[12px] font-bold text-white shadow-[0_8px_18px_-10px_rgba(16,185,129,0.9)]">
               <Sparkles className="h-3.5 w-3.5" /> Octopus Autopilot
-              <ChevronDown className="h-3.5 w-3.5 opacity-60" />
+              <ChevronDown className="h-3.5 w-3.5 opacity-80" />
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-2.5 py-1 text-[12px] font-bold text-brand-ink/70">
+              <SlidersHorizontal className="h-3.5 w-3.5 text-brand-violet" /> Capabilities
             </span>
             <span className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-border px-2.5 py-1 text-[12px] font-bold text-brand-ink/70">
-              <Wand2 className="h-3.5 w-3.5 text-brand-violet" /> GPT
+              <Wand2 className="h-3.5 w-3.5 text-brand-indigo" /> GPT
             </span>
           </div>
           <div className="flex items-end gap-2">
@@ -127,7 +177,7 @@ export default function AiAutopilot() {
                 }
               }}
               rows={1}
-              placeholder="Example: Draft a week of LinkedIn posts about engineering culture"
+              placeholder="Ask AI Autopilot: e.g. Draft a week of LinkedIn posts about engineering culture"
               className="max-h-40 min-h-[44px] flex-1 resize-none bg-transparent px-2 py-2.5 text-[14.5px] text-foreground outline-none placeholder:text-muted-foreground/70"
             />
             <button
@@ -139,17 +189,18 @@ export default function AiAutopilot() {
             </button>
             <button
               onClick={() => send()}
-              className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-violet to-brand-lagoon text-white shadow-[0_14px_28px_-12px_rgba(16,185,129,0.95)] transition-transform hover:-translate-y-0.5 disabled:opacity-40 disabled:hover:translate-y-0"
+              className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl bg-gradient-to-br from-brand-violet to-brand-lagoon px-3.5 text-white shadow-[0_14px_28px_-12px_rgba(16,185,129,0.95)] transition-transform hover:-translate-y-0.5 disabled:opacity-40 disabled:hover:translate-y-0"
               disabled={!prompt.trim()}
               aria-label="Send prompt"
             >
-              <ArrowUp className="h-5 w-5" strokeWidth={2.5} />
+              <span className="text-[13px] font-bold">Generate</span>
+              <ArrowUp className="h-4.5 w-4.5" strokeWidth={2.6} />
             </button>
           </div>
         </div>
         <div className="mt-2.5 flex items-center justify-center gap-1.5 px-1 text-[11.5px] text-muted-foreground">
           <span className="h-1.5 w-1.5 rounded-full bg-brand-green" />
-          Press Enter to send · Shift + Enter for a new line
+          Press Enter to generate · Shift + Enter for a new line
         </div>
       </div>
 
@@ -159,7 +210,7 @@ export default function AiAutopilot() {
           <button
             key={s.title}
             onClick={() => send(`Give me ideas about ${s.title.toLowerCase()}`)}
-            className="group relative flex flex-col items-start gap-2.5 overflow-hidden rounded-2xl border border-border bg-white p-4 text-left shadow-[0_14px_34px_-26px_rgba(16,185,129,0.4)] transition-all hover:-translate-y-0.5 hover:border-brand-violet/40 hover:shadow-[0_22px_46px_-30px_rgba(16,185,129,0.55)]"
+            className="group relative flex flex-col items-start gap-2.5 overflow-hidden rounded-2xl border border-border bg-white p-4 text-left shadow-[0_14px_34px_-26px_rgba(16,185,129,0.4)] transition-all hover:-translate-y-0.5 hover:border-brand-violet/40 hover:shadow-[0_22px_46px_-30px_rgba(16,185,129,0.6)]"
           >
             <span
               aria-hidden="true"
@@ -191,7 +242,7 @@ export default function AiAutopilot() {
             <Plus className="h-3.5 w-3.5" /> New prompt
           </button>
         </div>
-        <div className="overflow-hidden rounded-2xl border border-border bg-white divide-y divide-border shadow-[0_14px_34px_-26px_rgba(16,185,129,0.3)]">
+        <div className="overflow-hidden rounded-2xl border border-border bg-white shadow-[0_14px_34px_-26px_rgba(16,185,129,0.3)] divide-y divide-border">
           {RECENT.map((r) => (
             <button
               key={r}
@@ -208,22 +259,27 @@ export default function AiAutopilot() {
         </div>
       </div>
 
-      <div className="my-10 h-px bg-border" />
+      <div className="my-10 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
 
-      {/* Settings header */}
+      {/* Studio settings header */}
       <div className="flex items-center gap-3">
-        <span className="grid h-10 w-10 place-items-center rounded-2xl bg-gradient-to-br from-brand-violet to-brand-lagoon text-white shadow-[0_14px_28px_-14px_rgba(16,185,129,0.8)]">
-          <Sparkles className="h-5 w-5" strokeWidth={2.1} />
+        <span className="relative grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-brand-violet to-brand-indigo text-white shadow-[0_16px_30px_-14px_rgba(99,102,241,0.7)]">
+          <span className="absolute inset-0 rounded-2xl ring-1 ring-white/25" />
+          <SlidersHorizontal className="h-5 w-5" strokeWidth={2.1} />
         </span>
         <div>
-          <h2 className="font-display text-[20px] font-extrabold tracking-tight text-brand-ink">Autopilot settings</h2>
+          <h2 className="font-display text-[20px] font-extrabold tracking-tight text-brand-ink">Studio settings</h2>
           <p className="text-[12.5px] text-muted-foreground">Shape your voice, themes and publishing cadence.</p>
         </div>
       </div>
 
       <div className="mt-5 grid gap-4 lg:grid-cols-3">
         {/* Configuration card */}
-        <section className="rounded-2xl border border-border bg-white p-5 shadow-[0_18px_40px_-30px_rgba(16,185,129,0.25)]">
+        <section className="relative overflow-hidden rounded-2xl border border-border bg-white p-5 shadow-[0_18px_40px_-30px_rgba(16,185,129,0.25)]">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-brand-violet/10 blur-2xl"
+          />
           <div className="flex items-center justify-between">
             <h3 className="font-display text-[15px] font-extrabold tracking-tight text-brand-ink">
               Autopilot configuration
@@ -256,7 +312,7 @@ export default function AiAutopilot() {
                       className={cn(
                         "rounded-full border px-3 py-1.5 text-[12px] font-semibold transition-colors",
                         active
-                          ? "border-brand-violet bg-brand-violet text-white"
+                          ? "border-transparent bg-gradient-to-r from-brand-violet to-brand-lagoon text-white shadow-[0_8px_18px_-12px_rgba(16,185,129,0.9)]"
                           : "border-border bg-white text-brand-ink/70 hover:bg-muted/60"
                       )}
                     >
@@ -302,7 +358,7 @@ export default function AiAutopilot() {
 
             <button
               onClick={() => toast("Settings saved.")}
-              className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-brand-violet px-4 py-2.5 text-[12.5px] font-bold text-white shadow-[0_12px_24px_-14px_rgba(16,185,129,0.9)] transition-transform hover:-translate-y-0.5"
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-brand-violet to-brand-lagoon px-4 py-2.5 text-[12.5px] font-bold text-white shadow-[0_12px_24px_-14px_rgba(16,185,129,0.9)] transition-transform hover:-translate-y-0.5"
             >
               <Save className="h-3.5 w-3.5" /> Save settings
             </button>
@@ -310,9 +366,15 @@ export default function AiAutopilot() {
         </section>
 
         {/* Authoring tone */}
-        <section className="rounded-2xl border border-border bg-white p-5 shadow-[0_18px_40px_-30px_rgba(16,185,129,0.25)] lg:col-span-2">
+        <section className="relative overflow-hidden rounded-2xl border border-border bg-white p-5 shadow-[0_18px_40px_-30px_rgba(16,185,129,0.25)] lg:col-span-2">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-10 -top-10 h-28 w-28 rounded-full bg-brand-indigo/10 blur-2xl"
+          />
           <div className="flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-brand-violet" />
+            <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand-violetSoft text-brand-violet">
+              <Sparkles className="h-4 w-4" />
+            </span>
             <h3 className="font-display text-[15px] font-extrabold tracking-tight text-brand-ink">Authoring tone</h3>
           </div>
           <p className="mt-1 text-[12.5px] text-muted-foreground">
@@ -335,7 +397,9 @@ export default function AiAutopilot() {
                   <span
                     className={cn(
                       "mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full",
-                      active ? "bg-brand-violet text-white" : "bg-muted text-muted-foreground"
+                      active
+                        ? "bg-gradient-to-br from-brand-violet to-brand-lagoon text-white"
+                        : "bg-muted text-muted-foreground"
                     )}
                   >
                     {active ? <Check className="h-3 w-3" /> : <Bot className="h-3 w-3" />}
@@ -354,19 +418,19 @@ export default function AiAutopilot() {
           <div className="mt-5 flex flex-wrap gap-2">
             <button
               onClick={() => toast("Draft generation is next up.")}
-              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-brand-violet/40 bg-brand-violetSoft px-4 py-2.5 text-[12.5px] font-bold text-brand-violet"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-brand-violet/40 bg-brand-violetSoft px-4 py-2.5 text-[12.5px] font-bold text-brand-violet transition-colors hover:bg-brand-mint/50"
             >
               <Sparkles className="h-3.5 w-3.5" /> Next single post
             </button>
             <button
               onClick={() => toast("Queue generation is next up.")}
-              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-brand-violet/40 bg-brand-violetSoft px-4 py-2.5 text-[12.5px] font-bold text-brand-violet"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-brand-violet/40 bg-brand-violetSoft px-4 py-2.5 text-[12.5px] font-bold text-brand-violet transition-colors hover:bg-brand-mint/50"
             >
               <Sparkles className="h-3.5 w-3.5" /> Queue week (5 posts)
             </button>
             <button
               onClick={() => toast("Queue generation is next up.")}
-              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-brand-violet/40 bg-brand-violetSoft px-4 py-2.5 text-[12.5px] font-bold text-brand-violet"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-brand-violet/40 bg-brand-violetSoft px-4 py-2.5 text-[12.5px] font-bold text-brand-violet transition-colors hover:bg-brand-mint/50"
             >
               <Sparkles className="h-3.5 w-3.5" /> Queue month (20 posts)
             </button>
@@ -374,7 +438,11 @@ export default function AiAutopilot() {
         </section>
 
         {/* Campaign builder */}
-        <section className="rounded-2xl border border-border bg-white p-5 shadow-[0_18px_40px_-30px_rgba(16,185,129,0.25)] lg:col-span-3">
+        <section className="relative overflow-hidden rounded-2xl border border-border bg-white p-5 shadow-[0_18px_40px_-30px_rgba(16,185,129,0.25)] lg:col-span-3">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-12 top-0 h-32 w-32 rounded-full bg-brand-lagoon/10 blur-2xl"
+          />
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-mint px-2.5 py-1 text-[11px] font-bold text-brand-green">
               <CalendarRange className="h-3 w-3" /> Campaign builder
@@ -395,7 +463,7 @@ export default function AiAutopilot() {
                 className={cn(
                   "rounded-full border px-3 py-1.5 text-[12px] font-semibold transition-colors",
                   range === p
-                    ? "border-brand-violet bg-brand-violet text-white"
+                    ? "border-transparent bg-gradient-to-r from-brand-violet to-brand-lagoon text-white shadow-[0_8px_18px_-12px_rgba(16,185,129,0.9)]"
                     : "border-border bg-white text-brand-ink/70 hover:bg-muted/60"
                 )}
               >
@@ -420,7 +488,7 @@ export default function AiAutopilot() {
             <div className="flex items-end">
               <button
                 onClick={() => toast("Campaign generation is next up.")}
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-brand-violet px-4 py-2.5 text-[12.5px] font-bold text-white shadow-[0_12px_24px_-14px_rgba(16,185,129,0.9)] transition-transform hover:-translate-y-0.5"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-brand-violet to-brand-lagoon px-4 py-2.5 text-[12.5px] font-bold text-white shadow-[0_12px_24px_-14px_rgba(16,185,129,0.9)] transition-transform hover:-translate-y-0.5"
               >
                 <Rocket className="h-3.5 w-3.5" /> Generate campaign
               </button>
@@ -429,20 +497,29 @@ export default function AiAutopilot() {
         </section>
 
         {/* Autopilot queue */}
-        <section className="rounded-2xl border border-border bg-white p-5 shadow-[0_18px_40px_-30px_rgba(16,185,129,0.25)] lg:col-span-3">
+        <section className="relative overflow-hidden rounded-2xl border border-border bg-white p-5 shadow-[0_18px_40px_-30px_rgba(16,185,129,0.25)] lg:col-span-3">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-12 bottom-0 h-28 w-28 rounded-full bg-brand-violet/10 blur-2xl"
+          />
           <div className="flex items-center gap-2">
-            <Calendar className="h-4 w-4 text-brand-violet" />
+            <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand-violetSoft text-brand-violet">
+              <Calendar className="h-4 w-4" />
+            </span>
             <h3 className="font-display text-[15px] font-extrabold tracking-tight text-brand-ink">Autopilot queue</h3>
           </div>
           <p className="mt-1 text-[12.5px] text-muted-foreground">Scheduled drafts waiting to go live across channels.</p>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {schedulerQueues.map((q) => {
               const ch = targetChannels.find((c) => c.key === q.key);
               return (
-                <div key={q.key} className="rounded-2xl border border-border bg-white p-3.5">
+                <div
+                  key={q.key}
+                  className="group rounded-2xl border border-border bg-white p-3.5 transition-all hover:-translate-y-0.5 hover:border-brand-violet/30 hover:shadow-[0_16px_34px_-24px_rgba(16,185,129,0.5)]"
+                >
                   <div className="flex items-center gap-2.5">
                     <span
-                      className="grid h-8 w-8 place-items-center rounded-lg text-[11px] font-bold text-white"
+                      className="grid h-8 w-8 place-items-center rounded-lg text-[11px] font-bold text-white shadow-sm"
                       style={{ background: q.color }}
                     >
                       {(ch?.name ?? q.name).slice(0, 2).toUpperCase()}
